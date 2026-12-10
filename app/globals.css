@@ -79,8 +79,29 @@
 
 /* Enhanced Smooth Scrolling */
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   scroll-padding-top: 80px;
+}
+
+@keyframes section-navigation-reveal {
+  from {
+    opacity: 0.88;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-navigation-reveal {
+  animation: section-navigation-reveal 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-navigation-reveal {
+    animation: none;
+  }
 }
 
 /* Custom Scroll Animations */
@@ -371,7 +392,7 @@ section {
 
 /* Smooth scrolling */
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 /* Custom animations */
@@ -640,41 +661,12 @@ html {
   cursor: url('/assets/images/astronaut-cursor.png') 16 16, auto;
 }
 
-/* Prevent theme flash for education section */
-@media (prefers-color-scheme: dark) {
-  #education {
-    background: transparent !important;
-    background-color: transparent !important;
-    background-image: none !important;
-  }
-}
-
-@media (prefers-color-scheme: light) {
-  #education {
-    background: linear-gradient(to bottom, #eff6ff, #ffffff, #dbeafe) !important;
-    background-color: #eff6ff !important;
-    background-image: linear-gradient(to bottom, #eff6ff, #ffffff, #dbeafe) !important;
-  }
-}
-
-/* JavaScript-controlled theme override */
-#education[data-theme="dark"] {
-  background: transparent !important;
-  background-color: transparent !important;
+#education {
+  background: #000000 !important;
+  background-color: #000000 !important;
   background-image: none !important;
 }
 
-#education[data-theme="light"] {
-  background: linear-gradient(to bottom, #eff6ff, #ffffff, #dbeafe) !important;
-  background-color: #eff6ff !important;
-  background-image: linear-gradient(to bottom, #eff6ff, #ffffff, #dbeafe) !important;
-}
-
 html, body, #__next, #root {
-  background-color: #eaf3ff;
-}
-@media (prefers-color-scheme: dark) {
-  html, body, #__next, #root {
-    background-color: #000 !important;
-  }
+  background-color: #000 !important;
 }
