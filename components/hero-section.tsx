@@ -91,7 +91,7 @@ export default function Hero() {
             <div className={`mt-7 flex ${isMobile ? 'flex-col' : 'flex-row'} gap-3 sm:gap-4 justify-start`}>
               <Button
                 size={isMobile ? 'sm' : 'default'}
-                className={`flex items-center gap-2 rounded-full border-0 bg-gradient-to-r from-blue-600 to-indigo-500 font-semibold text-white transition-none ${isMobile ? 'w-full px-4 py-2.5 text-sm' : 'px-6 py-4 text-sm shadow-xl shadow-blue-950/20'}`}
+                className={`flex items-center gap-2 rounded-full border border-gray-700 bg-gray-900 font-semibold text-gray-200 transition-colors duration-200 hover:border-gray-500 hover:bg-gray-800 ${isMobile ? 'w-full px-4 py-2.5 text-sm' : 'px-6 py-4 text-sm shadow-xl shadow-black/30'}`}
                 onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'auto' })}
               >
                 <Eye className="h-5 w-5" />

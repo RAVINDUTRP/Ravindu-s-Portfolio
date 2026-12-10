@@ -17,7 +17,7 @@ export default function PDFDownloadButton() {
         <Button
           variant={isMobile ? 'outline' : 'outline'}
           size={isMobile ? 'sm' : 'default'}
-          className={`flex items-center gap-2 rounded-full border-2 border-blue-400 bg-[#11141c] font-semibold text-blue-400 transition-none hover:bg-[#191e29] ${isMobile ? 'w-full px-4 py-2.5 text-sm' : 'px-6 py-4 text-sm'}`}
+          className={`flex items-center gap-2 rounded-full border-2 border-gray-600 bg-gray-900 font-semibold text-gray-300 transition-colors duration-200 hover:border-gray-400 hover:bg-gray-800 ${isMobile ? 'w-full px-4 py-2.5 text-sm' : 'px-6 py-4 text-sm'}`}
         >
           <Download className="w-5 h-5" />
           Download Resume
