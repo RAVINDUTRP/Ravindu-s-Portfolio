@@ -247,7 +247,7 @@ export default function ProjectsSection() {
       variants={containerVariants}
       initial="hidden"
       animate={isInView ? "visible" : "hidden"}
-      className="py-20"
+      className="py-20 bg-white dark:bg-black"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div variants={itemVariants} className="text-center mb-10">
