@@ -62,12 +62,12 @@ export default function AboutSection() {
       variants={containerVariants}
       initial="hidden"
       animate={isInView ? "visible" : "hidden"}
-      className="py-20 bg-gray-50 dark:bg-gray-800"
+      className="relative isolate py-20 bg-black before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-24 before:bg-gradient-to-b before:from-[#171717] before:via-[#0b0b0b] before:to-transparent"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div variants={itemVariants} className="text-center mb-16">
           <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4">About Me</h2>
-          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
             Discover my journey, passion, and the experiences that shape my work
           </p>
         </motion.div>
@@ -115,13 +115,13 @@ export default function AboutSection() {
 
             <motion.p 
               variants={itemVariants}
-              className="text-sm xs:text-base sm:text-lg text-gray-600 dark:text-gray-400 leading-relaxed text-center lg:text-left"
+              className="text-sm xs:text-base sm:text-lg text-gray-600 dark:text-gray-300 leading-relaxed text-center lg:text-left"
             >
             An undergraduate student at <b>SLIIT</b>, currently in my third year of studying for a Bachelor of Science <b>(BSc) Honours Degree in Information Technology</b>. I’m passionate about learning how technology works and enjoy building digital solutions that are both creative and practical. My interest in IT started with a curiosity for problem-solving and has grown into a strong desire to create user-friendly applications and systems.            </motion.p>
 
             <motion.p 
               variants={itemVariants}
-              className="text-sm xs:text-base sm:text-lg text-gray-600 dark:text-gray-400 leading-relaxed text-center lg:text-left"
+              className="text-sm xs:text-base sm:text-lg text-gray-600 dark:text-gray-300 leading-relaxed text-center lg:text-left"
             >
               I'm always eager to learn and grow through academic and personal projects. I enjoy working with modern technologies in web development, mobile apps, UI/UX design, and exploring the potential of AI. Discovering new tools and building creative solutions is something I truly enjoy.
             </motion.p>
@@ -132,14 +132,14 @@ export default function AboutSection() {
                 className="text-center"
               >
                 <div className="text-3xl font-bold text-blue-600 dark:text-blue-400">4th Year</div>
-                <div className="text-gray-600 dark:text-gray-400">Undergraduate at SLIIT</div>
+                <div className="text-gray-600 dark:text-gray-300">Undergraduate at SLIIT</div>
               </motion.div>
               <motion.div 
                 whileHover={{ scale: 1.05 }}
                 className="text-center"
               >
                 <div className="text-3xl font-bold text-purple-600 dark:text-purple-400">10+</div>
-                <div className="text-gray-600 dark:text-gray-400">Projects Completed</div>
+                <div className="text-gray-600 dark:text-gray-300">Projects Completed</div>
               </motion.div>
             </motion.div>
           </motion.div>
