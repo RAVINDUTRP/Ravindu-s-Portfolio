@@ -39,7 +39,7 @@ export default function Hero() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-black/25 to-black" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-transparent" />
-        <div className="absolute left-4 top-[36%] z-10 rounded-2xl border border-gray-400/25 bg-zinc-900/80 px-3 py-2 text-sm font-semibold text-white/50 shadow-[0_12px_30px_rgba(0,0,0,0.4)] backdrop-blur-sm lg:hidden">
+        <div className="absolute left-4 top-[36%] z-10 translate-x-2 rounded-2xl border border-gray-400/25 bg-zinc-900/80 px-3 py-2 text-sm font-semibold text-white/50 shadow-[0_12px_30px_rgba(0,0,0,0.4)] backdrop-blur-sm lg:hidden">
           Hello, I&apos;m
           <span className="absolute right-[-5px] top-1/2 h-2.5 w-2.5 -translate-y-1/2 rotate-45 border-r border-t border-gray-400/25 bg-zinc-900/80" />
         </div>
@@ -91,7 +91,7 @@ export default function Hero() {
             <div className={`mt-7 flex ${isMobile ? 'flex-col' : 'flex-row'} gap-3 sm:gap-4 justify-start`}>
               <Button
                 size={isMobile ? 'sm' : 'default'}
-                className={`flex items-center gap-2 rounded-full border border-gray-700 bg-gray-900 font-semibold text-gray-200 transition-colors duration-200 hover:border-gray-500 hover:bg-gray-800 ${isMobile ? 'w-full px-4 py-2.5 text-sm' : 'px-6 py-4 text-sm shadow-xl shadow-black/30'}`}
+                className={`flex items-center gap-2 rounded-full border-0 bg-gradient-to-r from-blue-600 to-indigo-500 font-semibold text-white transition-none ${isMobile ? 'w-full px-4 py-2.5 text-sm' : 'px-6 py-4 text-sm shadow-xl shadow-blue-950/20'}`}
                 onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'auto' })}
               >
                 <Eye className="h-5 w-5" />
@@ -111,7 +111,7 @@ export default function Hero() {
             }}
             className="relative mx-auto hidden h-[420px] w-full items-end justify-center sm:h-[540px] lg:absolute lg:right-[-24vw] lg:top-0 lg:flex lg:h-[135vh] lg:w-screen lg:justify-end"
           >
-            <div className="absolute right-[28%] top-[23%] z-20 hidden rounded-2xl border border-gray-400/25 bg-zinc-900/80 px-4 py-2.5 text-sm font-semibold text-white/50 shadow-[0_12px_30px_rgba(0,0,0,0.35)] backdrop-blur-sm lg:block">
+            <div className="absolute right-[clamp(16rem,24vw,30rem)] min-[1600px]:right-[clamp(28rem,27vw,33rem)] top-[23%] z-20 hidden -translate-x-10 rounded-2xl border border-gray-400/25 bg-zinc-900/80 px-4 py-2.5 text-sm font-semibold text-white/50 shadow-[0_12px_30px_rgba(0,0,0,0.35)] backdrop-blur-sm lg:block">
               Hello, I&apos;m
               <span className="absolute -bottom-1.5 left-5 h-3 w-3 rotate-45 border-b border-r border-gray-400/25 bg-zinc-900/80" />
             </div>
