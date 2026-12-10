@@ -101,8 +101,8 @@ export default function SocialSidebar() {
       label: "GitHub", 
       hoverColor: "group-hover:bg-gray-900",
       bgColor: "bg-transparent",
-      borderColor: "border-gray-400/50 dark:border-gray-400/30",
-      iconColor: "text-gray-700 dark:text-gray-300 group-hover:text-white"
+      borderColor: "border-gray-400/30",
+      iconColor: "text-gray-300 group-hover:text-white"
     },
     { 
       icon: Linkedin, 
@@ -110,8 +110,8 @@ export default function SocialSidebar() {
       label: "LinkedIn", 
       hoverColor: "group-hover:bg-blue-600",
       bgColor: "bg-transparent",
-      borderColor: "border-gray-400/50 dark:border-gray-400/30",
-      iconColor: "text-gray-700 dark:text-gray-300 group-hover:text-white"
+      borderColor: "border-gray-400/30",
+      iconColor: "text-gray-300 group-hover:text-white"
     },
     { 
       icon: Twitter, 
@@ -119,8 +119,8 @@ export default function SocialSidebar() {
       label: "X (Twitter)", 
       hoverColor: "group-hover:bg-black",
       bgColor: "bg-transparent",
-      borderColor: "border-gray-400/50 dark:border-gray-400/30",
-      iconColor: "text-gray-700 dark:text-gray-300 group-hover:text-white"
+      borderColor: "border-gray-400/30",
+      iconColor: "text-gray-300 group-hover:text-white"
     },
     {
       icon: Facebook,
@@ -128,8 +128,8 @@ export default function SocialSidebar() {
       label: "Facebook",
       hoverColor: "group-hover:bg-blue-700",
       bgColor: "bg-transparent",
-      borderColor: "border-gray-400/50 dark:border-gray-400/30",
-      iconColor: "text-gray-700 dark:text-gray-300 group-hover:text-white"
+      borderColor: "border-gray-400/30",
+      iconColor: "text-gray-300 group-hover:text-white"
     },
     {
       icon: Instagram,
@@ -137,8 +137,8 @@ export default function SocialSidebar() {
       label: "Instagram",
       hoverColor: "group-hover:bg-gradient-to-r group-hover:from-purple-500 group-hover:to-pink-500",
       bgColor: "bg-transparent",
-      borderColor: "border-gray-400/50 dark:border-gray-400/30",
-      iconColor: "text-gray-700 dark:text-gray-300 group-hover:text-white"
+      borderColor: "border-gray-400/30",
+      iconColor: "text-gray-300 group-hover:text-white"
     },
     { 
       icon: Mail, 
@@ -146,8 +146,8 @@ export default function SocialSidebar() {
       label: "Email", 
       hoverColor: "group-hover:bg-red-500",
       bgColor: "bg-transparent",
-      borderColor: "border-gray-400/50 dark:border-gray-400/30",
-      iconColor: "text-gray-700 dark:text-gray-300 group-hover:text-white"
+      borderColor: "border-gray-400/30",
+      iconColor: "text-gray-300 group-hover:text-white"
     },
   ]
 
@@ -288,7 +288,7 @@ export default function SocialSidebar() {
         </div>
 
         {/* Decorative Line */}
-        <div className="w-px bg-gradient-to-b from-blue-500 to-purple-500 mx-auto mt-6 h-16" />
+        <div className="mx-auto mt-6 h-16 w-px bg-white" />
       </div>
 
       {/* Modern Mobile Floating Button & Modal */}
