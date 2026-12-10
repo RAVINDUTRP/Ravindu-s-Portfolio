@@ -166,6 +166,34 @@ export default function AchivementSection() {
   const badges = achievements.filter((item) => item.type.toLowerCase() === "badge")
   const filteredAchievements = activeCategory === "Certificates" ? certificates : badges
 
+  const updateCurrentIndex = () => {
+    const container = scrollContainerRef.current
+    if (!container) return
+
+    const cards = Array.from(container.children).filter(
+      (child): child is HTMLElement => child instanceof HTMLElement
+    )
+    if (cards.length === 0) return
+
+    const containerCenter = container.getBoundingClientRect().left + container.clientWidth / 2
+    const closestIndex = cards.reduce((closest, card, index) => {
+      const cardRect = card.getBoundingClientRect()
+      const closestRect = cards[closest].getBoundingClientRect()
+      const cardDistance = Math.abs(cardRect.left + cardRect.width / 2 - containerCenter)
+      const closestDistance = Math.abs(closestRect.left + closestRect.width / 2 - containerCenter)
+      return cardDistance < closestDistance ? index : closest
+    }, 0)
+
+    setCurrentIndex((index) => (index === closestIndex ? index : closestIndex))
+  }
+
+  const scrollToAchievement = (index: number) => {
+    const card = scrollContainerRef.current?.children.item(index)
+    if (card instanceof HTMLElement) {
+      card.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" })
+    }
+  }
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -194,7 +222,7 @@ export default function AchivementSection() {
       variants={containerVariants}
       initial="hidden"
       animate={isInView ? "visible" : "hidden"}
-      className="relative py-20 overflow-hidden"
+      className="relative py-20 overflow-hidden dark:bg-black"
     >
       <Animated3DBackground />
       
@@ -246,7 +274,7 @@ export default function AchivementSection() {
               onClick={() => {
                 setActiveCategory("Certificates")
                 setCurrentIndex(0)
-                if (scrollContainerRef.current) scrollContainerRef.current.scrollTo({ left: 0, behavior: "smooth" })
+                if (scrollContainerRef.current) scrollContainerRef.current.scrollTo({ left: 0, behavior: "auto" })
               }}
               role="tab"
               aria-selected={activeCategory === "Certificates"}
@@ -272,7 +300,7 @@ export default function AchivementSection() {
               onClick={() => {
                 setActiveCategory("Badges")
                 setCurrentIndex(0)
-                if (scrollContainerRef.current) scrollContainerRef.current.scrollTo({ left: 0, behavior: "smooth" })
+                if (scrollContainerRef.current) scrollContainerRef.current.scrollTo({ left: 0, behavior: "auto" })
               }}
               role="tab"
               aria-selected={activeCategory === "Badges"}
@@ -300,6 +328,7 @@ export default function AchivementSection() {
         <div className="relative">
           <motion.div
             ref={scrollContainerRef}
+            onScroll={updateCurrentIndex}
             variants={containerVariants}
             className={`flex overflow-x-auto pb-8 gap-8 px-4 snap-x scrollbar-hide ${filteredAchievements.length === 1 ? "justify-center" : ""}`}
           >
@@ -345,7 +374,7 @@ export default function AchivementSection() {
                   ) : (
                     <div 
                       onClick={() => setSelectedAchievement(item)}
-                      className="bg-gradient-to-br from-white via-slate-50 to-amber-50/40 dark:from-slate-900 dark:via-slate-900/80 dark:to-amber-900/10 relative group/card border-slate-200/80 dark:border-slate-700/80 w-[20rem] sm:w-[24rem] h-[17rem] p-6 rounded-xl border hover:shadow-2xl hover:shadow-amber-500/20 transition-shadow duration-300 cursor-pointer flex flex-col"
+                      className="bg-gradient-to-br from-white via-slate-50 to-amber-50/40 dark:from-[#0c0c0c] dark:via-[#111111] dark:to-[#151515] relative group/card border-slate-200/80 dark:border-white/10 w-[20rem] sm:w-[24rem] h-[17rem] p-6 rounded-xl border hover:shadow-2xl hover:shadow-amber-500/10 transition-shadow duration-300 cursor-pointer flex flex-col"
                     >
                       <div className="flex items-start justify-between mb-4">
                         <div className="relative">
@@ -384,7 +413,7 @@ export default function AchivementSection() {
                         </div>
                       </div>
                       
-                      <div className="absolute inset-0 bg-white/60 dark:bg-slate-900/60 backdrop-blur-[2px] opacity-0 group-hover/card:opacity-100 transition-opacity duration-300 flex items-center justify-center rounded-xl z-10">
+                      <div className="absolute inset-0 bg-white/60 dark:bg-black/70 backdrop-blur-[2px] opacity-0 group-hover/card:opacity-100 transition-opacity duration-300 flex items-center justify-center rounded-xl z-10">
                         <div className="flex flex-col items-center gap-2">
                           <div className="p-3 rounded-full bg-transparent border border-amber-500 text-amber-600 dark:text-amber-500 shadow-lg shadow-amber-500/20">
                             <ExternalLink className="w-6 h-6" />
@@ -393,7 +422,7 @@ export default function AchivementSection() {
                         </div>
                       </div>
                       
-                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-amber-100/30 via-transparent to-transparent dark:from-amber-500/10 rounded-b-xl" />
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-amber-100/30 via-transparent to-transparent dark:from-white/5 rounded-b-xl" />
                     </div>
                   )}
               </div>
@@ -403,8 +432,8 @@ export default function AchivementSection() {
 
           {activeCategory === "Certificates" && filteredAchievements.length > 1 && (
             <>
-              <div className="pointer-events-none absolute left-0 top-0 bottom-10 w-10 bg-gradient-to-r from-slate-200/90 to-transparent dark:from-[#0b1022]/80" />
-              <div className="pointer-events-none absolute right-0 top-0 bottom-10 w-10 bg-gradient-to-l from-slate-200/90 to-transparent dark:from-[#0b1022]/80" />
+              <div className="pointer-events-none absolute left-0 top-0 bottom-10 w-10 bg-gradient-to-r from-slate-200/90 to-transparent dark:from-black/80" />
+              <div className="pointer-events-none absolute right-0 top-0 bottom-10 w-10 bg-gradient-to-l from-slate-200/90 to-transparent dark:from-black/80" />
             </>
           )}
         
@@ -414,8 +443,7 @@ export default function AchivementSection() {
               onClick={() => {
                 if (scrollContainerRef.current && currentIndex > 0) {
                   const newIndex = currentIndex - 1
-                  const cardWidth = 400
-                  scrollContainerRef.current.scrollTo({ left: newIndex * cardWidth, behavior: "smooth" })
+                  scrollToAchievement(newIndex)
                   setCurrentIndex(newIndex)
                 }
               }}
@@ -440,8 +468,7 @@ export default function AchivementSection() {
               onClick={() => {
                 if (scrollContainerRef.current && currentIndex < filteredAchievements.length - 1) {
                   const newIndex = currentIndex + 1
-                  const cardWidth = 400
-                  scrollContainerRef.current.scrollTo({ left: newIndex * cardWidth, behavior: "smooth" })
+                  scrollToAchievement(newIndex)
                   setCurrentIndex(newIndex)
                 }
               }}
