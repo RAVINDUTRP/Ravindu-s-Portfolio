@@ -149,11 +149,11 @@ export default function SkillsSection() {
       variants={containerVariants}
       initial="hidden"
       animate={isInView ? "visible" : "hidden"}
-      className="w-full py-20 px-4 bg-background text-foreground flex flex-col items-center"
+      className="w-full py-20 px-4 bg-white text-foreground dark:bg-black dark:text-white flex flex-col items-center"
     >
       <motion.div variants={itemVariants}>
-        <h2 className="text-4xl md:text-5xl font-extrabold mb-2 text-center">Skills & Technologies</h2>
-        <p className="text-lg text-muted-foreground mb-8 text-center">Technologies I work with</p>
+        <h2 className="text-4xl md:text-5xl font-extrabold mb-2 text-center text-gray-900 dark:text-white">Skills & Technologies</h2>
+        <p className="text-lg text-gray-600 dark:text-gray-300 mb-8 text-center">Technologies I work with</p>
       </motion.div>
 
       {/* Marquee Row (unchanged) */}
