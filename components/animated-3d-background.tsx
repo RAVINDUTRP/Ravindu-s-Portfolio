@@ -123,7 +123,7 @@ export default function Animated3DBackground() {
   return (
     <div
       className={`absolute inset-0 w-full h-full overflow-hidden z-0 transition-colors duration-1000 ${gradientClass} ${isDark ? 'dark-bg' : 'light-bg'}`}
-      style={isDark ? { backgroundColor: '#000' } : {}}
+      style={isDark ? { backgroundColor: '#000000' } : {}}
     >
       {/* Vignette overlay for depth */}
       <div
@@ -133,7 +133,7 @@ export default function Animated3DBackground() {
           pointerEvents: 'none',
           zIndex: 2,
           background: isDark
-            ? 'radial-gradient(ellipse at center, rgba(10,10,20,0) 55%, rgba(5,5,15,0.96) 100%)'
+            ? 'radial-gradient(ellipse at center, rgba(10,10,20,0) 55%, rgba(0,0,0,0.96) 100%)'
             : 'radial-gradient(ellipse at center, rgba(255,255,255,0) 60%, rgba(180,200,255,0.35) 100%)',
         }}
       />
@@ -145,15 +145,15 @@ export default function Animated3DBackground() {
           background: 'transparent',
         }}
       >
-        <color attach="background" args={[isDark ? "#07071a" : "#eaf3ff"]} />
+        <color attach="background" args={[isDark ? "#000000" : "#eaf3ff"]} />
         <Stars count={600} color={isDark ? '#b3cfff' : '#7bb0ff'} />
       </Canvas>
       <style jsx global>{`
         .dark-bg.bg-gradient-1 {
-          background: radial-gradient(ellipse at 60% 40%, #05071a 0%, #05071a 40%, #000 80%, #000 100%);
+          background: radial-gradient(ellipse at 60% 40%, #000000 0%, #000000 40%, #000000 80%, #000000 100%);
         }
         .dark-bg.bg-gradient-2 {
-          background: radial-gradient(ellipse at 60% 40%, #05071a 0%, #05071a 40%, #000 80%, #000 100%);
+          background: radial-gradient(ellipse at 60% 40%, #000000 0%, #000000 40%, #000000 80%, #000000 100%);
         }
         .light-bg.bg-gradient-1 {
           background: radial-gradient(ellipse at 60% 40%, #eaf3ff 0%, #cbe2ff 60%, #f6fbff 100%);
