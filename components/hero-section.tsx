@@ -77,12 +77,12 @@ export default function Hero() {
             </p>
 
             <h1
-              className="mb-4 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-2xl font-black leading-tight text-transparent sm:text-3xl lg:mb-5 lg:text-2xl xl:text-3xl"
+              className="mb-4 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-xl font-black leading-tight text-transparent sm:text-2xl lg:mb-5 lg:text-xl xl:text-2xl"
             >
               {roleTitles[roleIndex]}
             </h1>
 
-            <p className="max-w-xl text-sm leading-6 text-slate-200 sm:text-base sm:leading-7 lg:text-lg" style={{ textShadow: '0 2px 12px rgba(0,0,0,0.10)' }}>
+            <p className="max-w-xl text-xs leading-5 text-slate-200 sm:text-sm sm:leading-6 lg:text-base" style={{ textShadow: '0 2px 12px rgba(0,0,0,0.10)' }}>
               Passionate about creating beautiful, functional, and user-centered digital experiences. I bring ideas to life through{' '}
               <span className="font-bold text-blue-500">code</span>{' '}and{' '}
               <span className="font-bold text-fuchsia-500">design</span>.
