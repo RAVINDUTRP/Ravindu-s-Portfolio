@@ -5,10 +5,12 @@ import { Github, ExternalLink } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { motion } from "framer-motion"
 import { useScrollAnimationFramer } from "@/hooks/use-scroll-animation"
-import React, { useState, useRef, useEffect } from "react";
+import { useIsMobile } from "@/components/ui/use-mobile"
+import { useState, useRef, useEffect } from "react";
 
 export default function ProjectsSection() {
   const { ref, isInView } = useScrollAnimationFramer();
+  const isMobile = useIsMobile();
   
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -32,18 +34,24 @@ export default function ProjectsSection() {
     },
   }
 
-  // Smoother, more pronounced card entrance motion
+  type CoverflowStyle = {
+    opacity: number;
+    scale: number;
+    rotateY: number;
+    x: number;
+    filter: string;
+  };
+
   const cardVariants = {
     hidden: { opacity: 0, scale: 0.94, y: 40 },
-    visible: {
-      opacity: 1,
-      scale: 1,
+    visible: (coverflow: CoverflowStyle) => ({
+      ...coverflow,
       y: 0,
       transition: {
-        duration: 1.2,
-        ease: [0.16, 1, 0.3, 1] as [number, number, number, number], // Ultra-smooth ease-out-expo curve
+        duration: 0.42,
+        ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
       },
-    },
+    }),
   };
 
   const projects = [
@@ -222,24 +230,59 @@ export default function ProjectsSection() {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollLeft = 0;
-    }
-    setCurrentIndex(0);
-  }, [selectedCategory]);
+    const frame = window.requestAnimationFrame(() => {
+      const container = scrollRef.current;
+      const firstCard = container?.firstElementChild;
+      if (!container || !(firstCard instanceof HTMLElement)) {
+        setCurrentIndex(0);
+        return;
+      }
 
-  useEffect(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollLeft = 0;
-    }
-    setCurrentIndex(0);
-  }, [selectedWebSub]);
+      const sidePadding = Math.max(0, (container.clientWidth - firstCard.offsetWidth) / 2);
+      container.style.paddingLeft = `${sidePadding}px`;
+      container.style.paddingRight = `${sidePadding}px`;
+      container.scrollTo({ left: 0, behavior: "auto" });
+      setCurrentIndex(0);
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [selectedCategory, selectedWebSub]);
 
   const filteredProjects = [...projects]
     .filter(p => p.category === selectedCategory)
     .filter(p => selectedCategory !== 'Web Development' || selectedWebSub === 'All' || (selectedWebSub === 'Featured' ? (p as any).featured : (p as any).subCategory === selectedWebSub))
     .filter(p => selectedCategory !== 'Mobile Application' || !/demo/i.test(p.title + p.description))
     .reverse();
+
+  const scrollToProject = (index: number) => {
+    const container = scrollRef.current;
+    const card = container?.children.item(index);
+    if (!container || !(card instanceof HTMLElement)) return;
+
+    const containerRect = container.getBoundingClientRect();
+    const cardRect = card.getBoundingClientRect();
+    const left = container.scrollLeft + cardRect.left + cardRect.width / 2
+      - (containerRect.left + container.clientWidth / 2);
+    container.scrollTo({ left, behavior: "smooth" });
+  };
+
+  const updateCurrentIndex = (container: HTMLDivElement) => {
+    const cards = Array.from(container.children).filter(
+      (child): child is HTMLElement => child instanceof HTMLElement
+    );
+    if (cards.length === 0) return;
+
+    const containerCenter = container.getBoundingClientRect().left + container.clientWidth / 2;
+    const closestIndex = cards.reduce((closest, card, index) => {
+      const cardRect = card.getBoundingClientRect();
+      const closestRect = cards[closest].getBoundingClientRect();
+      const cardDistance = Math.abs(cardRect.left + cardRect.width / 2 - containerCenter);
+      const closestDistance = Math.abs(closestRect.left + closestRect.width / 2 - containerCenter);
+      return cardDistance < closestDistance ? index : closest;
+    }, 0);
+
+    setCurrentIndex((index) => (index === closestIndex ? index : closestIndex));
+  };
 
   return (
     <motion.div 
@@ -296,13 +339,14 @@ export default function ProjectsSection() {
         <div className="mb-16">
           <motion.div
             ref={scrollRef}
+            role="region"
+            aria-label="Project cards"
+            aria-roledescription="carousel"
             variants={containerVariants}
-            className="flex gap-4 sm:gap-6 overflow-x-auto hide-scrollbar p-3 sm:p-6 mt-8"
+            className="flex snap-x snap-mandatory gap-4 sm:gap-6 overflow-x-auto overscroll-x-contain hide-scrollbar p-3 sm:p-6 mt-8"
+            style={{ perspective: "1200px", transformStyle: "preserve-3d" }}
             onScroll={(e) => {
-              const container = e.currentTarget;
-              const cardWidth = container.children[0]?.getBoundingClientRect().width || 340;
-              const newIndex = Math.round(container.scrollLeft / (cardWidth + 24));
-              setCurrentIndex(Math.min(newIndex, filteredProjects.length - 1));
+              updateCurrentIndex(e.currentTarget);
             }}
           >
             {filteredProjects.map((project, index) => {
@@ -310,13 +354,30 @@ export default function ProjectsSection() {
               let descFontSize = "text-base";
               if (project.description.length < 80) descFontSize = "text-lg";
               else if (project.description.length > 180) descFontSize = "text-sm";
+              const distance = Math.abs(index - currentIndex);
+              const direction = Math.sign(index - currentIndex);
+              const coverflowStyle: CoverflowStyle = {
+                opacity: isMobile
+                  ? Math.max(0.82, 1 - distance * 0.1)
+                  : Math.max(0.45, 1 - distance * 0.24),
+                scale: isMobile
+                  ? Math.max(0.9, 1 - distance * 0.05)
+                  : Math.max(0.76, 1 - distance * 0.12),
+                rotateY: isMobile ? 0 : -direction * Math.min(distance * 12, 28),
+                x: isMobile ? 0 : -direction * Math.min(distance * 16, 32),
+                filter: isMobile ? "blur(0px)" : `blur(${Math.min(distance, 2) * 0.8}px)`,
+              };
 
               return (
                 <motion.div
                   key={project.id}
                   variants={cardVariants}
+                  custom={coverflowStyle}
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={`Project ${index + 1} of ${filteredProjects.length}: ${project.title}`}
                   whileHover={{ 
-                    scale: 1.03, // slightly less for subtlety
+                    scale: index === currentIndex ? 1.03 : coverflowStyle.scale,
                     y: -6, // slightly less lift
                     boxShadow: "0 16px 40px 0 rgba(30,64,175,0.14)",
                     zIndex: 30,
@@ -335,8 +396,8 @@ export default function ProjectsSection() {
                       damping: 25
                     }
                   }}
-                  className="relative bg-gradient-to-br from-blue-50/80 via-white/80 to-blue-100/60 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 border border-blue-100 dark:border-gray-700 rounded-3xl shadow-xl overflow-hidden group transition-all duration-500 min-w-[260px] max-w-[90vw] sm:min-w-[320px] sm:max-w-[320px]"
-                  style={{ minHeight: 340 }}
+                  className="relative snap-center bg-gradient-to-br from-blue-50/80 via-white/80 to-blue-100/60 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 border border-blue-100 dark:border-gray-700 rounded-3xl shadow-xl overflow-hidden group transition-all duration-500 w-[min(88vw,360px)] min-w-[260px] sm:w-[320px] sm:min-w-[320px] sm:max-w-[320px]"
+                  style={{ minHeight: 340, zIndex: 20 - distance, transformStyle: "preserve-3d" }}
                 >
                   {/* Image Section */}
                   <div className="relative h-40 sm:h-52 w-full overflow-hidden">
@@ -416,8 +477,7 @@ export default function ProjectsSection() {
               onClick={() => {
                 if (scrollRef.current && currentIndex > 0) {
                   const newIndex = currentIndex - 1
-                  const cardWidth = scrollRef.current.children[0]?.getBoundingClientRect().width || 340
-                  scrollRef.current.scrollTo({ left: newIndex * (cardWidth + 24), behavior: "smooth" })
+                  scrollToProject(newIndex)
                   setCurrentIndex(newIndex)
                 }
               }}
@@ -427,7 +487,7 @@ export default function ProjectsSection() {
                   ? "text-slate-400 dark:text-slate-600 cursor-not-allowed"
                   : "text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 hover:scale-110"
               }`}
-              aria-label="Previous"
+              aria-label="Previous project"
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -442,8 +502,7 @@ export default function ProjectsSection() {
               onClick={() => {
                 if (scrollRef.current && currentIndex < filteredProjects.length - 1) {
                   const newIndex = currentIndex + 1
-                  const cardWidth = scrollRef.current.children[0]?.getBoundingClientRect().width || 340
-                  scrollRef.current.scrollTo({ left: newIndex * (cardWidth + 24), behavior: "smooth" })
+                  scrollToProject(newIndex)
                   setCurrentIndex(newIndex)
                 }
               }}
@@ -453,7 +512,7 @@ export default function ProjectsSection() {
                   ? "text-slate-400 dark:text-slate-600 cursor-not-allowed"
                   : "text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 hover:scale-110"
               }`}
-              aria-label="Next"
+              aria-label="Next project"
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />

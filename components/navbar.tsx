@@ -60,7 +60,7 @@ export default function Navbar() {
           >
             <div className="flex items-center justify-between">
               {/* Logo - Left */}
-              <div className="text-xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+              <div className="text-lg font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
                 MyPortfolio ✨
               </div>
 
@@ -111,7 +111,7 @@ export default function Navbar() {
             >
               {/* Sidebar Header */}
               <div className="flex items-center justify-between pb-6 border-b border-slate-800/80">
-                <span className="font-bold text-lg bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                <span className="font-bold text-base bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
                   MyPortfolio ✨
                 </span>
                 <div className="flex items-center gap-2">

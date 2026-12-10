@@ -260,20 +260,21 @@ section {
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-gradient-to-b from-blue-400/60 to-purple-400/60 dark:from-blue-500/60 dark:to-purple-500/60;
+  background-color: #6b7280;
+  background-image: none;
   border-radius: 10px;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply from-blue-500/80 to-purple-500/80 dark:from-blue-400/80 dark:to-purple-400/80;
+  background-color: #9ca3af;
   transform: scaleX(1.2);
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 ::-webkit-scrollbar-thumb:active {
-  @apply from-blue-600/90 to-purple-600/90 dark:from-blue-500/90 dark:to-purple-500/90;
+  background-color: #d1d5db;
   transform: scaleX(1.4);
   transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -281,7 +282,7 @@ section {
 /* Firefox scrollbar */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(139, 92, 246, 0.6) rgba(156, 163, 175, 0.3);
+  scrollbar-color: rgba(107, 114, 128, 0.8) rgba(156, 163, 175, 0.3);
 }
 
 /* Scroll progress indicator */

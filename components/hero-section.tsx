@@ -1,11 +1,10 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Eye, Menu, Mouse, X } from "lucide-react"
+import { Eye, Mouse } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { motion } from "framer-motion"
 import { useIsMobile } from "@/components/ui/use-mobile"
-import { navigateToSection } from "@/lib/section-navigation"
 import dynamic from 'next/dynamic';
 
 const PDFDownloadButton = dynamic(() => import('@/components/PDFDownloadButton'), { ssr: false });
@@ -19,20 +18,7 @@ const roleTitles = [
 
 export default function Hero() {
   const isMobile = useIsMobile();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [roleIndex, setRoleIndex] = useState(0);
-  const navItems = [
-    { name: "Home", href: "#home" },
-    { name: "About", href: "#about" },
-    { name: "Education", href: "#education" },
-    { name: "Skills", href: "#skills" },
-    { name: "Projects", href: "#projects" },
-    { name: "Contact", href: "#contact" },
-  ];
-  const handleNavClick = (href: string) => {
-    navigateToSection(href)
-    setMobileMenuOpen(false);
-  };
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -44,67 +30,6 @@ export default function Hero() {
 
   return (
     <section className="min-h-screen flex items-center justify-center relative overflow-hidden bg-black text-white">
-      {/* Mobile Nav */}
-      {isMobile && (
-        <>
-          <div className="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-4 py-3 bg-[#030712]/95 text-white backdrop-blur-md border-b border-slate-800 shadow-md md:hidden">
-            <span className="font-bold text-lg bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">MyPortfolio ✨</span>
-            <div className="flex items-center gap-2">
-              <Button variant="ghost" size="icon" className="text-white hover:bg-white/10" onClick={() => setMobileMenuOpen(true)}>
-                <Menu className="h-6 w-6" />
-              </Button>
-            </div>
-          </div>
-
-          {mobileMenuOpen && (
-              <>
-                {/* Backdrop Overlay */}
-                <div
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] md:hidden"
-                />
-
-                {/* Right-Side Slide-Out Half Sidebar */}
-                <div
-                  className="fixed right-0 top-0 bottom-0 w-[75vw] max-w-[300px] h-full bg-[#0b0f19]/95 backdrop-blur-2xl border-l border-slate-800/60 shadow-2xl p-6 flex flex-col z-[101] md:hidden"
-                >
-                  {/* Sidebar Header */}
-                  <div className="flex items-center justify-between pb-6 border-b border-slate-800/80">
-                    <span className="font-bold text-lg bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-                      MyPortfolio ✨
-                    </span>
-                    <div className="flex items-center gap-2">
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="rounded-full text-slate-200 hover:bg-white/10"
-                      >
-                        <X className="h-6 w-6 text-gray-200" />
-                      </Button>
-                    </div>
-                  </div>
-
-                  {/* Navigation Links */}
-                  <div className="flex flex-col gap-3 mt-8">
-                    {navItems.map((item) => (
-                      <button
-                        key={item.name}
-                        onClick={() => handleNavClick(item.href)}
-                        className="w-full text-left px-4 py-3 text-base font-semibold text-slate-200 hover:text-blue-400 hover:bg-white/5 rounded-xl flex items-center justify-between group"
-                      >
-                        <span>{item.name}</span>
-                        <span className="opacity-0 group-hover:opacity-100 text-blue-400 font-bold">
-                          →
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </>
-          )}
-        </>
-      )}
       <div className="pointer-events-none absolute inset-0 z-0 lg:hidden">
         <img
           src="/HeaderImageCutout.png"
@@ -114,9 +39,9 @@ export default function Hero() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-black/25 to-black" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-transparent" />
-        <div className="absolute left-4 top-[36%] z-10 rounded-2xl border border-purple-300/25 bg-zinc-900/80 px-3 py-2 text-sm font-semibold text-white/70 shadow-[0_12px_30px_rgba(0,0,0,0.4)] backdrop-blur-sm lg:hidden">
+        <div className="absolute left-4 top-[36%] z-10 rounded-2xl border border-gray-400/25 bg-zinc-900/80 px-3 py-2 text-sm font-semibold text-white/50 shadow-[0_12px_30px_rgba(0,0,0,0.4)] backdrop-blur-sm lg:hidden">
           Hello, I&apos;m
-          <span className="absolute right-[-5px] top-1/2 h-2.5 w-2.5 -translate-y-1/2 rotate-45 border-r border-t border-purple-300/25 bg-zinc-900/80" />
+          <span className="absolute right-[-5px] top-1/2 h-2.5 w-2.5 -translate-y-1/2 rotate-45 border-r border-t border-gray-400/25 bg-zinc-900/80" />
         </div>
       </div>
       {/* Scroll cue */}
@@ -127,7 +52,7 @@ export default function Hero() {
          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
          className="absolute left-1/2 bottom-8 hidden -translate-x-1/2 items-center justify-center z-20 lg:flex">
         <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-zinc-800/80 shadow-lg backdrop-blur-sm">
-          <Mouse className="h-4 w-4 text-white" aria-hidden="true" />
+          <Mouse className="h-4 w-4 text-gray-400" aria-hidden="true" />
         </span>
         <span className="sr-only">Scroll to About Me</span>
       </motion.a>
@@ -182,13 +107,13 @@ export default function Hero() {
             transition={{
               opacity: { duration: 0.8, ease: "easeOut" },
               scale: { duration: 0.8, ease: "easeOut" },
-              y: { duration: 7, repeat: Infinity, ease: "easeInOut", delay: 0.8 },
+              y: { duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.8 },
             }}
             className="relative mx-auto hidden h-[420px] w-full items-end justify-center sm:h-[540px] lg:absolute lg:right-[-24vw] lg:top-0 lg:flex lg:h-[135vh] lg:w-screen lg:justify-end"
           >
-            <div className="absolute right-[28%] top-[23%] z-20 hidden rounded-2xl border border-purple-300/25 bg-zinc-900/80 px-4 py-2.5 text-sm font-semibold text-white/70 shadow-[0_12px_30px_rgba(0,0,0,0.35)] backdrop-blur-sm lg:block">
+            <div className="absolute right-[28%] top-[23%] z-20 hidden rounded-2xl border border-gray-400/25 bg-zinc-900/80 px-4 py-2.5 text-sm font-semibold text-white/50 shadow-[0_12px_30px_rgba(0,0,0,0.35)] backdrop-blur-sm lg:block">
               Hello, I&apos;m
-              <span className="absolute -bottom-1.5 left-5 h-3 w-3 rotate-45 border-b border-r border-purple-300/25 bg-zinc-900/80" />
+              <span className="absolute -bottom-1.5 left-5 h-3 w-3 rotate-45 border-b border-r border-gray-400/25 bg-zinc-900/80" />
             </div>
             <img
               src="/HeaderImageCutout.png"

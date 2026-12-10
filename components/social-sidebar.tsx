@@ -167,7 +167,7 @@ export default function SocialSidebar() {
         >
           <button
             onClick={toggleSocialIcons}
-            className="w-5 h-7 bg-[#6c63ff] rounded-r-full focus:outline-none hover:bg-[#5a52d4] transition-colors duration-200"
+            className="w-5 h-7 bg-gray-500 rounded-r-full focus:outline-none hover:bg-gray-400 transition-colors duration-200"
             aria-label="Show social links"
           >
             {/* No icon or content, just a left half-circle */}
