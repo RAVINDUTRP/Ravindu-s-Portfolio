@@ -50,6 +50,13 @@ export default function Hero() {
          aria-label="Scroll to About Me"
          animate={{ y: [0, 5, 0] }}
          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+         onClick={(e) => {
+           e.preventDefault();
+           const element = document.getElementById('about');
+           if (element) {
+             element.scrollIntoView({ behavior: 'smooth' });
+           }
+         }}
          className="absolute left-1/2 bottom-8 hidden -translate-x-1/2 items-center justify-center z-20 lg:flex">
         <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-zinc-800/80 shadow-lg backdrop-blur-sm">
           <Mouse className="h-4 w-4 text-gray-400" aria-hidden="true" />
@@ -58,26 +65,24 @@ export default function Hero() {
       </motion.a>
       <div className="relative z-10 w-full max-w-[1320px] mx-auto px-5 pt-24 pb-28 sm:px-8 lg:pl-24 lg:pr-8 lg:py-0">
         <div
-          className="pointer-events-none absolute left-[33%] top-[20%] z-30 hidden flex-col gap-2 text-center text-[clamp(4.9rem,8.8vw,8.8rem)] font-black uppercase leading-[0.86] tracking-[0.02em] text-white lg:flex"
+          className="pointer-events-none absolute left-[33%] top-[8%] z-30 hidden flex-col gap-2 text-center text-[clamp(2.5rem,4vw,4rem)] font-black uppercase leading-[0.86] tracking-[0.02em] opacity-30 lg:flex"
           style={{
             fontWeight: 900,
-            WebkitTextStroke: "1px rgba(255,255,255,0.95)",
-            textShadow: "0 0 8px rgba(255,255,255,0.45), 0 0 22px rgba(96,165,250,0.34), 0 0 42px rgba(139,92,246,0.2), 0 12px 30px rgba(0,0,0,0.72)",
-            transform: "translateX(-50%) perspective(1000px) translateZ(72px) rotateY(-3deg)",
+            color: "rgba(255, 255, 255, 0.05)",
+            transform: "translateX(-50%) perspective(1000px) translateZ(0px) rotateY(0deg)",
             transformOrigin: "center center",
           }}
         >
-          <span>RAVINDU</span>
-          <span>PIYUMAL</span>
+          <span>RAVINDU PIYUMAL</span>
         </div>
         <div className="grid min-h-[calc(100svh-13rem)] items-end gap-0 lg:min-h-screen lg:items-end lg:pb-24 lg:grid-cols-[48%_52%]">
           <div className="relative z-20 text-left">
-            <p className="mb-4 text-4xl font-black uppercase leading-none tracking-[-0.04em] text-white sm:text-5xl xl:text-6xl lg:hidden">
+            <p className="mb-2 block text-4xl font-black uppercase tracking-tight text-white sm:text-5xl xl:text-6xl">
               RAVINDU PIYUMAL
             </p>
 
             <h1
-              className="mb-4 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-xl font-black leading-tight text-transparent sm:text-2xl lg:mb-5 lg:text-xl xl:text-2xl"
+              className="mb-4 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-xl font-black leading-tight text-transparent sm:text-2xl lg:mb-5 lg:text-3xl xl:text-4xl"
             >
               {roleTitles[roleIndex]}
             </h1>
@@ -92,7 +97,12 @@ export default function Hero() {
               <Button
                 size={isMobile ? 'sm' : 'default'}
                 className={`flex items-center gap-2 rounded-full border-0 bg-gradient-to-r from-blue-600 to-indigo-500 font-semibold text-white transition-none ${isMobile ? 'w-full px-4 py-2.5 text-sm' : 'px-6 py-4 text-sm shadow-xl shadow-blue-950/20'}`}
-                onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'auto' })}
+                onClick={() => {
+                  const element = document.getElementById('projects');
+                  if (element) {
+                    element.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }}
               >
                 <Eye className="h-5 w-5" />
                 View Projects
