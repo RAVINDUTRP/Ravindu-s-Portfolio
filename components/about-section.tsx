@@ -26,32 +26,33 @@ export default function AboutSection() {
     visible: {
       opacity: 1,
       transition: {
-        duration: 0.6,
-        staggerChildren: 0.2
+        duration: 1.0,
+        ease: "easeOut",
+        staggerChildren: 0.3
       }
     }
   }
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 50 },
+    hidden: { opacity: 0, y: 80 },
     visible: {
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.6,
-        ease: "easeOut" as const
+        duration: 1.2,
+        ease: [0.22, 1, 0.36, 1] // Modern cubic-bezier
       }
     }
   }
 
   const imageVariants = {
-    hidden: { opacity: 0, scale: 0.8 },
+    hidden: { opacity: 0, scale: 0.95 },
     visible: {
       opacity: 1,
       scale: 1,
       transition: {
-        duration: 0.8,
-        ease: "easeOut" as const
+        duration: 1.5,
+        ease: [0.22, 1, 0.36, 1]
       }
     }
   }
