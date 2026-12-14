@@ -39,10 +39,6 @@ export default function Hero() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-black/25 to-black" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-transparent" />
-        <div className="absolute left-4 top-[36%] z-10 translate-x-2 rounded-2xl border border-gray-400/25 bg-zinc-900/80 px-3 py-2 text-sm font-semibold text-white/50 shadow-[0_12px_30px_rgba(0,0,0,0.4)] backdrop-blur-sm lg:hidden">
-          Hello, I&apos;m
-          <span className="absolute right-[-5px] top-1/2 h-2.5 w-2.5 -translate-y-1/2 rotate-45 border-r border-t border-gray-400/25 bg-zinc-900/80" />
-        </div>
       </div>
       {/* Scroll cue */}
       <motion.a
@@ -77,6 +73,9 @@ export default function Hero() {
         </div>
         <div className="grid min-h-[calc(100svh-13rem)] items-end gap-0 lg:min-h-screen lg:items-end lg:pb-24 lg:grid-cols-[48%_52%]">
           <div className="relative z-20 text-left">
+            <div className="mb-4 inline-block rounded-2xl border border-gray-400/25 bg-zinc-900/80 px-4 py-2 text-sm font-semibold text-white/50 shadow-[0_12px_30px_rgba(0,0,0,0.35)] backdrop-blur-sm">
+              Hello, I&apos;m
+            </div>
             <p className="mb-2 block text-4xl font-black uppercase tracking-tight text-white sm:text-5xl xl:text-6xl">
               RAVINDU PIYUMAL
             </p>
@@ -121,10 +120,6 @@ export default function Hero() {
             }}
             className="relative mx-auto hidden h-[420px] w-full items-end justify-center sm:h-[540px] lg:absolute lg:right-[-24vw] lg:top-0 lg:flex lg:h-[135vh] lg:w-screen lg:justify-end"
           >
-            <div className="absolute right-[clamp(16rem,24vw,30rem)] min-[1600px]:right-[clamp(28rem,27vw,33rem)] top-[23%] z-20 hidden -translate-x-10 rounded-2xl border border-gray-400/25 bg-zinc-900/80 px-4 py-2.5 text-sm font-semibold text-white/50 shadow-[0_12px_30px_rgba(0,0,0,0.35)] backdrop-blur-sm lg:block">
-              Hello, I&apos;m
-              <span className="absolute -bottom-1.5 left-5 h-3 w-3 rotate-45 border-b border-r border-gray-400/25 bg-zinc-900/80" />
-            </div>
             <img
               src="/HeaderImageCutout.png"
               alt="Ravindu Piyumal"

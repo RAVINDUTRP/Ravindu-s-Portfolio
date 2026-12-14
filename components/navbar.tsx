@@ -25,7 +25,6 @@ export default function Navbar() {
     { name: "Skills", href: "#skills" },
     { name: "Projects", href: "#projects" },
     { name: "Achievements", href: "#achivements" },
-    { name: "Contact", href: "#contact" },
   ]
 
   const scrollToSection = (href: string) => {
@@ -77,8 +76,18 @@ export default function Navbar() {
                 ))}
               </div>
 
-              {/* Right Side - Mobile Menu */}
+              {/* Right Side */}
               <div className="flex items-center space-x-4">
+                {/* Contact Me - Desktop Button */}
+                <div className="hidden md:block">
+                  <button
+                    onClick={() => scrollToSection("#contact")}
+                    className="rounded-full px-5 py-2 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-500 hover:from-blue-500 hover:to-indigo-400 shadow-lg shadow-blue-950/20 transition-all"
+                  >
+                    ContactMe
+                  </button>
+                </div>
+
                 {/* Mobile Menu Button */}
                 <div className="md:hidden flex items-center">
                   <Button
@@ -140,6 +149,12 @@ export default function Navbar() {
                     </span>
                   </button>
                 ))}
+                <button
+                    onClick={() => scrollToSection("#contact")}
+                    className="w-full text-center px-4 py-3 mt-4 text-base font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-500 rounded-xl"
+                  >
+                    ContactMe
+                  </button>
               </div>
             </div>
           </>
