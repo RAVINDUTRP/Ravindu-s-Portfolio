@@ -51,25 +51,25 @@ export default function Navbar() {
           WebkitBackdropFilter: 'blur(10px)',
         }}
       />
-      <nav className="fixed top-4 left-0 right-0 z-50 px-6">
-        <div className="relative max-w-7xl mx-auto">
+      <nav className="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6">
+        <div className="relative mx-auto max-w-6xl">
           {/* Rounded Navigation Container */}
           <div
-            className={`relative rounded-full px-6 py-1.5 overflow-hidden bg-[#030712] text-white border border-white/10 ${isScrolled ? "shadow-xl" : "shadow-md"}`}
+            className={`relative overflow-hidden rounded-full border border-white/15 bg-[#071226]/65 px-6 py-1.5 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_12px_38px_rgba(0,0,0,0.32)] backdrop-blur-2xl lg:pr-3 ${isScrolled ? "shadow-xl" : "shadow-md"} before:pointer-events-none before:absolute before:inset-0 before:rounded-full before:bg-gradient-to-b before:from-white/[0.08] before:via-transparent before:to-blue-300/[0.04]`}
           >
-            <div className="flex items-center justify-between">
+            <div className="relative z-10 flex items-center justify-between">
               {/* Logo - Left */}
               <div className="text-lg font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
                 MyPortfolio ✨
               </div>
 
               {/* Desktop Navigation - Center */}
-              <div className="hidden md:flex items-center space-x-6">
+              <div className="hidden items-center space-x-3 lg:flex">
                 {navItems.map((item) => (
                   <button
                     key={item.name}
                     onClick={() => scrollToSection(item.href)}
-                    className="relative rounded-full px-3 py-1.5 text-sm font-medium text-white/90 hover:text-white hover:bg-white/10"
+                    className="relative rounded-full border border-transparent px-2.5 py-1.5 text-sm font-medium text-white/90 transition-all duration-300 hover:border-white/35 hover:bg-white/15 hover:text-white hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_0_22px_rgba(255,255,255,0.18)] focus-visible:border-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
                   >
                     {item.name}
                   </button>
@@ -79,17 +79,17 @@ export default function Navbar() {
               {/* Right Side */}
               <div className="flex items-center space-x-4">
                 {/* Contact Me - Desktop Button */}
-                <div className="hidden md:block">
+                <div className="hidden lg:block">
                   <button
                     onClick={() => scrollToSection("#contact")}
-                    className="rounded-full px-5 py-2 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-500 hover:from-blue-500 hover:to-indigo-400 shadow-lg shadow-blue-950/20 transition-all"
+                    className="rounded-full border border-blue-300/30 bg-gradient-to-b from-blue-500/90 to-blue-700/90 px-5 py-2 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_18px_rgba(59,130,246,0.3)] transition-all hover:border-blue-200/60 hover:from-blue-400 hover:to-blue-600 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_0_24px_rgba(59,130,246,0.65)]"
                   >
-                    ContactMe
+                    Contact Me
                   </button>
                 </div>
 
                 {/* Mobile Menu Button */}
-                <div className="md:hidden flex items-center">
+                <div className="flex items-center lg:hidden">
                   <Button
                     variant="ghost"
                     size="icon"
@@ -116,7 +116,7 @@ export default function Navbar() {
 
             {/* Right-Side Slide-Out Half Sidebar */}
             <div
-              className="fixed right-0 top-0 bottom-0 w-[75vw] max-w-[300px] h-full bg-[#0b0f19]/95 backdrop-blur-2xl border-l border-slate-800/60 shadow-2xl p-6 flex flex-col z-[101] md:hidden"
+              className="fixed right-0 top-0 bottom-0 z-[101] flex h-full w-[75vw] max-w-[300px] flex-col border-l border-white/15 bg-[#071226]/85 p-6 shadow-2xl backdrop-blur-2xl md:hidden"
             >
               {/* Sidebar Header */}
               <div className="flex items-center justify-between pb-6 border-b border-slate-800/80">
@@ -153,7 +153,7 @@ export default function Navbar() {
                     onClick={() => scrollToSection("#contact")}
                     className="w-full text-center px-4 py-3 mt-4 text-base font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-500 rounded-xl"
                   >
-                    ContactMe
+                    Contact Me
                   </button>
               </div>
             </div>
