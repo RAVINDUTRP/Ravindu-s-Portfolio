@@ -99,54 +99,54 @@ export default function SocialSidebar() {
       icon: Github, 
       href: "https://github.com/RAVINDUTRP", 
       label: "GitHub", 
-      hoverColor: "group-hover:bg-gray-900",
-      bgColor: "bg-transparent",
-      borderColor: "border-gray-400/30",
+      hoverColor: "group-hover:bg-white/15",
+      bgColor: "bg-white/[0.06]",
+      borderColor: "border-white/20",
       iconColor: "text-gray-300 group-hover:text-white"
     },
     { 
       icon: Linkedin, 
       href: "https://www.linkedin.com/in/ravindu-piyumal-7b0a592a8/", 
       label: "LinkedIn", 
-      hoverColor: "group-hover:bg-blue-600",
-      bgColor: "bg-transparent",
-      borderColor: "border-gray-400/30",
+      hoverColor: "group-hover:bg-white/15",
+      bgColor: "bg-white/[0.06]",
+      borderColor: "border-white/20",
       iconColor: "text-gray-300 group-hover:text-white"
     },
     { 
       icon: Twitter, 
       href: "https://x.com/ravindupt?s=21", 
       label: "X (Twitter)", 
-      hoverColor: "group-hover:bg-black",
-      bgColor: "bg-transparent",
-      borderColor: "border-gray-400/30",
+      hoverColor: "group-hover:bg-white/15",
+      bgColor: "bg-white/[0.06]",
+      borderColor: "border-white/20",
       iconColor: "text-gray-300 group-hover:text-white"
     },
     {
       icon: Facebook,
       href: "https://www.facebook.com/ravindu.piyumal.0301/", // Replace with your real Facebook URL
       label: "Facebook",
-      hoverColor: "group-hover:bg-blue-700",
-      bgColor: "bg-transparent",
-      borderColor: "border-gray-400/30",
+      hoverColor: "group-hover:bg-white/15",
+      bgColor: "bg-white/[0.06]",
+      borderColor: "border-white/20",
       iconColor: "text-gray-300 group-hover:text-white"
     },
     {
       icon: Instagram,
       href: "https://www.instagram.com/_ravindu_piyumal_/", // Replace with your real Instagram URL
       label: "Instagram",
-      hoverColor: "group-hover:bg-gradient-to-r group-hover:from-purple-500 group-hover:to-pink-500",
-      bgColor: "bg-transparent",
-      borderColor: "border-gray-400/30",
+      hoverColor: "group-hover:bg-white/15",
+      bgColor: "bg-white/[0.06]",
+      borderColor: "border-white/20",
       iconColor: "text-gray-300 group-hover:text-white"
     },
     { 
       icon: Mail, 
       href: "ravindupiyumal483@gmail.com", 
       label: "Email", 
-      hoverColor: "group-hover:bg-red-500",
-      bgColor: "bg-transparent",
-      borderColor: "border-gray-400/30",
+      hoverColor: "group-hover:bg-white/15",
+      bgColor: "bg-white/[0.06]",
+      borderColor: "border-white/20",
       iconColor: "text-gray-300 group-hover:text-white"
     },
   ]
@@ -167,7 +167,7 @@ export default function SocialSidebar() {
         >
           <button
             onClick={toggleSocialIcons}
-            className="w-5 h-7 bg-gray-500 rounded-r-full focus:outline-none hover:bg-gray-400 transition-colors duration-200"
+            className="h-7 w-5 rounded-r-full border border-l-0 border-white/25 bg-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_0_16px_rgba(255,255,255,0.12)] backdrop-blur-xl transition-all duration-200 hover:bg-white/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
             aria-label="Show social links"
           >
             {/* No icon or content, just a left half-circle */}
@@ -182,7 +182,7 @@ export default function SocialSidebar() {
         }`}
       >
         {/* Border Box Container */}
-        <div className="bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border border-gray-200 dark:border-gray-700 rounded-2xl p-4 shadow-xl">
+        <div className="rounded-2xl border border-white/15 bg-[#071226]/65 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_18px_42px_rgba(0,0,0,0.35)] backdrop-blur-2xl">
           <div className="flex flex-col space-y-4">
             {socialLinks.map((social, index) => (
               <div key={index} className="relative group">
@@ -211,7 +211,7 @@ export default function SocialSidebar() {
                   }}
                   onMouseEnter={() => setHoveredIcon(social.label)}
                   onMouseLeave={() => setHoveredIcon(null)}
-                  className={`w-12 h-12 ${social.bgColor} ${social.hoverColor} rounded-full shadow-lg flex items-center justify-center transition-all duration-500 border-2 ${social.borderColor} hover:scale-110 hover:translate-x-2 hover:shadow-xl group ${social.iconColor}`}
+                  className={`flex h-12 w-12 items-center justify-center rounded-full border ${social.borderColor} ${social.bgColor} ${social.hoverColor} shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_6px_18px_rgba(0,0,0,0.2)] backdrop-blur-xl transition-all duration-300 hover:scale-110 hover:translate-x-2 hover:border-white/40 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.32),0_0_20px_rgba(255,255,255,0.16)] group ${social.iconColor}`}
                   aria-label={social.label}
                 >
                   <social.icon className="h-5 w-5 relative z-10 transition-all duration-500" />
@@ -266,7 +266,7 @@ export default function SocialSidebar() {
                 }}
                 onMouseEnter={() => setHoveredIcon(social.label)}
                 onMouseLeave={() => setHoveredIcon(null)}
-                className={`w-12 h-12 ${social.bgColor} ${social.hoverColor} rounded-full shadow-lg flex items-center justify-center transition-all duration-500 border-2 ${social.borderColor} hover:scale-110 hover:translate-x-2 hover:shadow-xl group ${social.iconColor}`}
+                className={`flex h-12 w-12 items-center justify-center rounded-full border ${social.borderColor} ${social.bgColor} ${social.hoverColor} shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_6px_18px_rgba(0,0,0,0.2)] backdrop-blur-xl transition-all duration-300 hover:scale-110 hover:translate-x-2 hover:border-white/40 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.32),0_0_20px_rgba(255,255,255,0.16)] group ${social.iconColor}`}
                 aria-label={social.label}
               >
                 <social.icon className="h-5 w-5 relative z-10 transition-all duration-500" />
@@ -288,7 +288,7 @@ export default function SocialSidebar() {
         </div>
 
         {/* Decorative Line */}
-        <div className="mx-auto mt-6 h-16 w-px bg-white" />
+        <div className="mx-auto mt-6 h-16 w-px bg-white/70 shadow-[0_0_8px_rgba(255,255,255,0.24)] backdrop-blur-sm" />
       </div>
 
       {/* Modern Mobile Floating Button & Modal */}
@@ -296,8 +296,7 @@ export default function SocialSidebar() {
         <>
           {/* Floating Action Button */}
           <button
-            className={`fixed z-50 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 shadow-2xl flex items-center justify-center text-white focus:outline-none active:scale-95 transition-all duration-200
-              hover:scale-110 hover:shadow-[0_12px_36px_0_rgba(80,80,200,0.35)]
+            className={`fixed z-50 flex items-center justify-center rounded-full border border-white/25 bg-white/10 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_12px_36px_rgba(37,99,235,0.28)] backdrop-blur-xl transition-all duration-200 hover:scale-110 hover:bg-white/20 focus:outline-none active:scale-95
               ${isMobileFabSmall ? 'w-10 h-10 bottom-3 right-3 text-2xl' : 'w-12 h-12 bottom-6 right-6 text-3xl'}`}
             onClick={() => setShowMobileModal(true)}
             aria-label="Open social links"
@@ -310,7 +309,7 @@ export default function SocialSidebar() {
             <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center bg-black/40 backdrop-blur-sm transition-all" onClick={() => setShowMobileModal(false)}>
               {/* Modal Card */}
               <div
-                className="relative w-full max-w-xs mx-auto mb-8 sm:mb-0 bg-white/90 dark:bg-gray-900/95 rounded-3xl shadow-2xl p-6 flex flex-col items-center animate-fade-in-up"
+                className="relative mx-auto mb-8 flex w-full max-w-xs flex-col items-center rounded-3xl border border-white/15 bg-[#071226]/80 p-6 shadow-2xl backdrop-blur-2xl animate-fade-in-up sm:mb-0"
                 style={{ pointerEvents: 'auto' }}
                 onClick={e => e.stopPropagation()}
               >
