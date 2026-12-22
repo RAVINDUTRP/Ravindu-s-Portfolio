@@ -123,7 +123,7 @@ export default function Animated3DBackground() {
   return (
     <div
       className={`absolute inset-0 w-full h-full overflow-hidden z-0 transition-colors duration-1000 ${gradientClass} ${isDark ? 'dark-bg' : 'light-bg'}`}
-      style={isDark ? { backgroundColor: '#000000' } : {}}
+      style={isDark ? { backgroundColor: '#030712' } : {}}
     >
       {/* Vignette overlay for depth */}
       <div
@@ -133,7 +133,7 @@ export default function Animated3DBackground() {
           pointerEvents: 'none',
           zIndex: 2,
           background: isDark
-            ? 'radial-gradient(ellipse at center, rgba(10,10,20,0) 55%, rgba(0,0,0,0.96) 100%)'
+            ? 'radial-gradient(ellipse at center, rgba(10,10,20,0) 55%, rgba(2,6,23,0.62) 100%)'
             : 'radial-gradient(ellipse at center, rgba(255,255,255,0) 60%, rgba(180,200,255,0.35) 100%)',
         }}
       />
@@ -145,15 +145,21 @@ export default function Animated3DBackground() {
           background: 'transparent',
         }}
       >
-        <color attach="background" args={[isDark ? "#000000" : "#eaf3ff"]} />
+        {!isDark && <color attach="background" args={["#eaf3ff"]} />}
         <Stars count={600} color={isDark ? '#b3cfff' : '#7bb0ff'} />
       </Canvas>
       <style jsx global>{`
         .dark-bg.bg-gradient-1 {
-          background: radial-gradient(ellipse at 60% 40%, #000000 0%, #000000 40%, #000000 80%, #000000 100%);
+          background:
+            radial-gradient(ellipse at 72% 24%, rgba(37, 99, 235, 0.18), transparent 38%),
+            radial-gradient(ellipse at 18% 78%, rgba(14, 165, 233, 0.14), transparent 36%),
+            linear-gradient(135deg, #020617 0%, #030712 55%, #071226 100%);
         }
         .dark-bg.bg-gradient-2 {
-          background: radial-gradient(ellipse at 60% 40%, #000000 0%, #000000 40%, #000000 80%, #000000 100%);
+          background:
+            radial-gradient(ellipse at 24% 26%, rgba(59, 130, 246, 0.16), transparent 38%),
+            radial-gradient(ellipse at 82% 76%, rgba(37, 99, 235, 0.14), transparent 36%),
+            linear-gradient(135deg, #020617 0%, #060819 55%, #0b1025 100%);
         }
         .light-bg.bg-gradient-1 {
           background: radial-gradient(ellipse at 60% 40%, #eaf3ff 0%, #cbe2ff 60%, #f6fbff 100%);
