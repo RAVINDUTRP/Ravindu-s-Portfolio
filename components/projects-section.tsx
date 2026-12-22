@@ -290,7 +290,7 @@ export default function ProjectsSection() {
       variants={containerVariants}
       initial="hidden"
       animate={isInView ? "visible" : "hidden"}
-      className="py-20 bg-white dark:bg-black"
+      className="bg-transparent py-20"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div variants={itemVariants} className="text-center mb-10">
@@ -298,16 +298,17 @@ export default function ProjectsSection() {
           <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto mb-6">
             A collection of my recent work, showcasing my skills and passion for development.
           </p>
-          <div className="flex justify-center gap-4 mb-2">
-            <div className="flex flex-wrap gap-3 justify-center w-full">
+          <div className="mb-2 w-full overflow-x-auto overscroll-x-contain hide-scrollbar lg:overflow-visible">
+            <div role="group" aria-label="Filter projects by category" className="mx-auto flex w-max min-w-full snap-x snap-mandatory justify-start gap-3 px-1 pb-2 lg:w-fit lg:min-w-0 lg:flex-wrap lg:justify-center lg:px-0 lg:pb-0 lg:snap-none">
               {categories.map((category) => (
                 <button
                   key={category}
                   onClick={() => setSelectedCategory(category)}
-                  className={`px-4 py-2 text-sm font-semibold rounded-full border-2 transition-all duration-200 focus:outline-none whitespace-nowrap
+                  aria-pressed={selectedCategory === category}
+                  className={`shrink-0 snap-start whitespace-nowrap rounded-full border-2 px-4 py-2 text-sm font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-200/70
                     ${selectedCategory === category
-                      ? 'bg-blue-700 text-white border-blue-700 dark:bg-blue-400 dark:text-gray-900 dark:border-blue-400 shadow-md'
-                      : 'bg-white dark:bg-gray-800 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-700 hover:bg-blue-50 dark:hover:bg-blue-900/30'}
+                      ? 'border-blue-400 bg-blue-700/90 text-white shadow-md shadow-blue-900/20 dark:border-blue-300/70 dark:bg-blue-500/90'
+                      : 'bg-white/10 dark:bg-gray-800/45 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-700 hover:bg-blue-50/20 dark:hover:bg-blue-900/30'}
                   `}
                 >
                   {category}
@@ -322,10 +323,11 @@ export default function ProjectsSection() {
                   <button
                     key={sub}
                     onClick={() => setSelectedWebSub(sub)}
-                    className={`px-3 py-2 text-sm font-medium transition-colors duration-200 focus:outline-none whitespace-nowrap border-b-2
+                    aria-pressed={selectedWebSub === sub}
+                    className={`inline-flex items-center justify-center whitespace-nowrap rounded-full border px-4 py-2 text-sm font-medium backdrop-blur-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-200/60
                       ${selectedWebSub === sub
-                        ? 'text-gray-900 dark:text-white border-gray-800 dark:border-gray-200'
-                        : 'text-gray-600 dark:text-gray-300 border-transparent hover:text-gray-900 dark:hover:text-white hover:border-gray-400 dark:hover:border-gray-500'}
+                        ? 'border-blue-300/45 bg-blue-400/20 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_6px_18px_rgba(37,99,235,0.14)]'
+                        : 'border-white/10 bg-white/[0.04] text-gray-300 hover:border-white/25 hover:bg-white/[0.11] hover:text-white'}
                     `}
                   >
                     {sub}
@@ -374,12 +376,21 @@ export default function ProjectsSection() {
                   variants={cardVariants}
                   custom={coverflowStyle}
                   role="group"
+                  tabIndex={0}
                   aria-roledescription="slide"
                   aria-label={`Project ${index + 1} of ${filteredProjects.length}: ${project.title}`}
+                  onClick={() => scrollToProject(index)}
+                  onKeyDown={(event) => {
+                    if (event.target !== event.currentTarget) return;
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      scrollToProject(index);
+                    }
+                  }}
                   whileHover={{ 
                     scale: index === currentIndex ? 1.03 : coverflowStyle.scale,
                     y: -6, // slightly less lift
-                    boxShadow: "0 16px 40px 0 rgba(30,64,175,0.14)",
+                    boxShadow: "inset 0 1px 0 rgba(255,255,255,0.22), 0 18px 44px rgba(0,0,0,0.28), 0 0 18px rgba(59,130,246,0.12)",
                     zIndex: 30,
                     transition: { 
                       type: "spring",
@@ -396,7 +407,7 @@ export default function ProjectsSection() {
                       damping: 25
                     }
                   }}
-                  className="relative snap-center bg-gradient-to-br from-blue-50/80 via-white/80 to-blue-100/60 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 border border-blue-100 dark:border-gray-700 rounded-3xl shadow-xl overflow-hidden group transition-all duration-500 w-[min(88vw,360px)] min-w-[260px] sm:w-[320px] sm:min-w-[320px] sm:max-w-[320px]"
+                  className="group relative w-[min(88vw,360px)] min-w-[260px] snap-center overflow-hidden rounded-3xl border border-white/15 bg-white/[0.07] shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_16px_38px_rgba(0,0,0,0.24)] backdrop-blur-2xl transition-all duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/70 sm:w-[320px] sm:min-w-[320px] sm:max-w-[320px]"
                   style={{ minHeight: 340, zIndex: 20 - distance, transformStyle: "preserve-3d" }}
                 >
                   {/* Image Section */}
@@ -433,14 +444,14 @@ export default function ProjectsSection() {
                             <Button
                               variant="outline"
                               size="sm"
-                              className={`flex-1 border-blue-500 text-blue-600 dark:border-blue-400 dark:text-blue-400 transition-all duration-200 bg-transparent ${
+                              className={`flex-1 border-blue-500 text-blue-600 dark:border-blue-400 dark:text-blue-400 bg-blue-500/[0.06] shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-xl transition-all duration-200 ${
                                 project.title === "Portfolio Website"
-                                  ? "hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:border-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:shadow-[0_0_10px_rgba(59,130,246,0.5),0_0_20px_rgba(59,130,246,0.3),0_0_30px_rgba(59,130,246,0.2)] hover:shadow-blue-500/50"
-                                  : "hover:bg-blue-50 dark:hover:bg-blue-900/30"
+                                  ? "hover:bg-blue-500/15 dark:hover:bg-blue-900/30 hover:border-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:shadow-[0_0_10px_rgba(59,130,246,0.3),0_0_20px_rgba(59,130,246,0.18)]"
+                                  : "hover:bg-blue-500/15 dark:hover:bg-blue-900/30"
                               }`}
                               asChild
                             >
-                              <a href={project.liveLink} target="_blank" rel="noopener noreferrer">
+                              <a href={project.liveLink} target="_blank" rel="noopener noreferrer" onClick={(event) => event.stopPropagation()}>
                                 <ExternalLink className="mr-2 h-4 w-4" />
                                 Live Demo
                               </a>
@@ -449,7 +460,7 @@ export default function ProjectsSection() {
                             <Button
                               variant="outline"
                               size="sm"
-                              className="flex-1 border-blue-500 text-blue-600 dark:border-blue-400 dark:text-blue-400 opacity-60 cursor-not-allowed bg-transparent"
+                              className="flex-1 border-blue-500 bg-blue-500/[0.06] text-blue-600 opacity-60 backdrop-blur-xl dark:border-blue-400 dark:text-blue-400"
                               disabled
                             >
                               <ExternalLink className="mr-2 h-4 w-4" />
@@ -482,10 +493,10 @@ export default function ProjectsSection() {
                 }
               }}
               disabled={currentIndex === 0}
-              className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
+              className={`flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_8px_20px_rgba(0,0,0,0.2)] backdrop-blur-xl transition-all duration-300 ${
                 currentIndex === 0
-                  ? "text-slate-400 dark:text-slate-600 cursor-not-allowed"
-                  : "text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 hover:scale-110"
+                  ? "cursor-not-allowed opacity-35"
+                  : "hover:border-white/30 hover:bg-white/[0.14] hover:text-white hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.26),0_0_18px_rgba(255,255,255,0.1)]"
               }`}
               aria-label="Previous project"
             >
@@ -493,7 +504,7 @@ export default function ProjectsSection() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
             </button>
-            <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800">
+            <div className="flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-4 py-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-xl">
               <span className="text-lg font-bold text-slate-700 dark:text-slate-300">{currentIndex + 1}</span>
               <span className="text-slate-400 dark:text-slate-500">/</span>
               <span className="text-lg font-semibold text-slate-500 dark:text-slate-400">{filteredProjects.length}</span>
@@ -507,10 +518,10 @@ export default function ProjectsSection() {
                 }
               }}
               disabled={currentIndex === filteredProjects.length - 1}
-              className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
+              className={`flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_8px_20px_rgba(0,0,0,0.2)] backdrop-blur-xl transition-all duration-300 ${
                 currentIndex === filteredProjects.length - 1
-                  ? "text-slate-400 dark:text-slate-600 cursor-not-allowed"
-                  : "text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 hover:scale-110"
+                  ? "cursor-not-allowed opacity-35"
+                  : "hover:border-white/30 hover:bg-white/[0.14] hover:text-white hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.26),0_0_18px_rgba(255,255,255,0.1)]"
               }`}
               aria-label="Next project"
             >
@@ -557,7 +568,7 @@ function GithubButton({ githubLink }: { githubLink: string }) {
       onMouseDown={() => setIsActive(true)}
       onMouseUp={() => setIsActive(false)}
       onMouseLeave={() => setIsActive(false)}
-      onClick={e => { setIsActive(false); (e.currentTarget as HTMLAnchorElement).blur(); }}
+      onClick={e => { e.stopPropagation(); setIsActive(false); (e.currentTarget as HTMLAnchorElement).blur(); }}
     >
       <span className={`inline-flex w-full h-full rounded-full overflow-hidden items-center justify-center transition-all duration-200
         ${isActive ? 'scale-95 shadow-none' : 'group-hover:scale-110 group-hover:shadow-[0_0_0_4px_rgba(36,41,47,0.15)]'}
@@ -583,7 +594,7 @@ function FigmaButton({ figmaLink }: { figmaLink: string }) {
       onMouseDown={() => setIsActive(true)}
       onMouseUp={() => setIsActive(false)}
       onMouseLeave={() => setIsActive(false)}
-      onClick={e => { setIsActive(false); (e.currentTarget as HTMLAnchorElement).blur(); }}
+      onClick={e => { e.stopPropagation(); setIsActive(false); (e.currentTarget as HTMLAnchorElement).blur(); }}
     >
       <span className={`inline-flex w-full h-full rounded-full overflow-hidden items-center justify-center transition-all duration-200
         ${isActive ? 'scale-95 shadow-none' : 'group-hover:scale-110 group-hover:shadow-[0_0_0_4px_rgba(36,41,47,0.15)]'}
