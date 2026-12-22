@@ -21,7 +21,7 @@ export default function Portfolio() {
 
   return (
     <>
-      <div className="min-h-screen bg-background transition-colors duration-300">
+      <div className="portfolio-background min-h-screen transition-colors duration-300">
         <Navbar />
         <SocialSidebar />
 
