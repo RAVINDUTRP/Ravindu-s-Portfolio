@@ -223,10 +223,10 @@ export default function EducationSection() {
                 setActiveTab('education')
                 setOpenIdx(null)
               }}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-sm transition-all duration-300 transform hover:scale-105 ${
+              className={`flex items-center gap-2 rounded-xl border px-5 py-2.5 text-sm font-semibold backdrop-blur-xl transition-all duration-300 hover:scale-[1.02] ${
                 activeTab === 'education'
-                  ? 'bg-gradient-to-r from-blue-600 to-blue-500 dark:from-blue-500 dark:to-blue-400 text-white shadow-lg shadow-blue-500/50 dark:shadow-blue-400/30 border border-blue-400/50'
-                  : 'bg-gradient-to-r from-gray-700 to-gray-800 dark:from-gray-600 dark:to-gray-700 text-gray-300 dark:text-gray-400 hover:shadow-lg shadow-gray-900/50 border border-gray-600/50 hover:from-gray-600 hover:to-gray-700'
+                  ? 'border-blue-300/35 bg-blue-400/20 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_8px_24px_rgba(37,99,235,0.2)]'
+                  : 'border-white/15 bg-white/[0.06] text-slate-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] hover:border-white/25 hover:bg-white/[0.12] hover:text-white'
               }`}
             >
               <GraduationCap className="w-4 h-4" />
@@ -237,10 +237,10 @@ export default function EducationSection() {
                 setActiveTab('experience')
                 setOpenIdx(null)
               }}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-sm transition-all duration-300 transform hover:scale-105 ${
+              className={`flex items-center gap-2 rounded-xl border px-5 py-2.5 text-sm font-semibold backdrop-blur-xl transition-all duration-300 hover:scale-[1.02] ${
                 activeTab === 'experience'
-                  ? 'bg-gradient-to-r from-blue-600 to-blue-500 dark:from-blue-500 dark:to-blue-400 text-white shadow-lg shadow-blue-500/50 dark:shadow-blue-400/30 border border-blue-400/50'
-                  : 'bg-gradient-to-r from-gray-700 to-gray-800 dark:from-gray-600 dark:to-gray-700 text-gray-300 dark:text-gray-400 hover:shadow-lg shadow-gray-900/50 border border-gray-600/50 hover:from-gray-600 hover:to-gray-700'
+                  ? 'border-blue-300/35 bg-blue-400/20 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_8px_24px_rgba(37,99,235,0.2)]'
+                  : 'border-white/15 bg-white/[0.06] text-slate-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] hover:border-white/25 hover:bg-white/[0.12] hover:text-white'
               }`}
             >
               <Briefcase className="w-4 h-4" />
@@ -253,7 +253,7 @@ export default function EducationSection() {
           {!isMobile && (
             <motion.div 
               variants={timelineVariants}
-              className="absolute left-1/2 top-0 w-1 bg-gradient-to-b from-blue-500 via-purple-500 to-pink-500 rounded-full h-full origin-top transform -translate-x-1/2" 
+              className="absolute left-1/2 top-0 h-full w-[5px] origin-top -translate-x-1/2 rounded-full bg-gradient-to-b from-blue-500 via-purple-600 to-pink-500 shadow-[0_0_18px_rgba(168,85,247,0.5)]"
               style={{ zIndex: 0 }} 
             />
           )}
@@ -324,7 +324,7 @@ export default function EducationSection() {
                       <>
                         {/* Custom rendering for A/L & O/L combined card */}
                         {'degree' in item && item.degree && item.degree.includes('A/L') && 'al' in item && item.al && 'ol' in item && item.ol ? (
-                            <div className="border-4 border-blue-200 dark:border-blue-600 rounded-2xl shadow-xl shadow-blue-100 dark:shadow-blue-900 p-8 bg-white/90 dark:bg-gray-800">
+                            <div className="rounded-2xl border border-white/15 bg-white/[0.08] p-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_18px_42px_rgba(0,0,0,0.22)] backdrop-blur-2xl">
                             <div className="flex justify-center -mt-16 mb-4">
                               <img
                                 src={item.logo}
@@ -418,7 +418,7 @@ export default function EducationSection() {
                             </div>
                           </div>
                         ) : (
-                            <div className="border-4 border-blue-200 dark:border-blue-600 rounded-2xl shadow-xl shadow-blue-100 dark:shadow-blue-900 p-8 bg-white/90 dark:bg-gray-800">
+                            <div className="rounded-2xl border border-white/15 bg-white/[0.08] p-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_18px_42px_rgba(0,0,0,0.22)] backdrop-blur-2xl">
                             {/* Small logo icon at top center */}
                             <div className="flex justify-center -mt-16 mb-4">
                               <img
@@ -474,7 +474,7 @@ export default function EducationSection() {
                       </>
                     ) : (
                       // EXPERIENCE CARD RENDERING
-                      <div className="border-4 border-blue-200 dark:border-blue-600 rounded-2xl shadow-xl shadow-blue-100 dark:shadow-blue-900 p-8 bg-white/90 dark:bg-gray-800">
+                      <div className="rounded-2xl border border-white/15 bg-white/[0.08] p-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_18px_42px_rgba(0,0,0,0.22)] backdrop-blur-2xl">
                         {/* Small logo icon at top center */}
                         <div className="flex justify-center -mt-16 mb-4">
                           <img
