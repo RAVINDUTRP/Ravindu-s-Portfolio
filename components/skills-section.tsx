@@ -14,23 +14,23 @@ import { SiMysql, SiMongodb, SiSpringboot, SiExpress, SiOracle, SiKotlin, SiPost
 
 const SKILLS = [
 
-  { name: "JavaScript", icon: <FaJs className="w-8 h-8 text-white" />, subtitle: "Programming Language", iconBg: "bg-gradient-to-br from-yellow-400 to-yellow-600", glow: "shadow-[0_4px_32px_0_rgba(250,204,21,0.4)]", border: "border-yellow-400", bgHover: "hover:bg-yellow-900/40" },
+  { name: "JavaScript", icon: <FaJs className="w-8 h-8 text-white" />, subtitle: "Programming Language", iconBg: "bg-gradient-to-br from-yellow-400 to-yellow-600", neonColor: "#facc15", bgHover: "hover:bg-yellow-900/40" },
 
-  { name: "MySQL", icon: <SiMysql className="w-8 h-8 text-white" />, subtitle: "Database", iconBg: "bg-gradient-to-br from-blue-400 to-blue-700", glow: "shadow-[0_4px_32px_0_rgba(59,130,246,0.4)]", border: "border-blue-400", bgHover: "hover:bg-blue-900/40" },
+  { name: "MySQL", icon: <SiMysql className="w-8 h-8 text-white" />, subtitle: "Database", iconBg: "bg-gradient-to-br from-blue-400 to-blue-700", neonColor: "#3b82f6", bgHover: "hover:bg-blue-900/40" },
 
-  { name: "MongoDB", icon: <SiMongodb className="w-8 h-8 text-white" />, subtitle: "Database", iconBg: "bg-gradient-to-br from-green-500 to-green-700", glow: "shadow-[0_4px_32px_0_rgba(16,185,129,0.4)]", border: "border-green-500", bgHover: "hover:bg-green-900/40" },
+  { name: "MongoDB", icon: <SiMongodb className="w-8 h-8 text-white" />, subtitle: "Database", iconBg: "bg-gradient-to-br from-green-500 to-green-700", neonColor: "#10b981", bgHover: "hover:bg-green-900/40" },
 
-  { name: "Spring Boot", icon: <SiSpringboot className="w-8 h-8 text-white" />, subtitle: "Framework", iconBg: "bg-gradient-to-br from-green-500 to-lime-600", glow: "shadow-[0_4px_32px_0_rgba(101,163,13,0.4)]", border: "border-lime-500", bgHover: "hover:bg-lime-900/40" },
+  { name: "Spring Boot", icon: <SiSpringboot className="w-8 h-8 text-white" />, subtitle: "Framework", iconBg: "bg-gradient-to-br from-green-500 to-lime-600", neonColor: "#84cc16", bgHover: "hover:bg-lime-900/40" },
 
-  { name: "Express.js", icon: <SiExpress className="w-8 h-8 text-white" />, subtitle: "Framework", iconBg: "bg-gradient-to-br from-gray-700 to-black", glow: "shadow-[0_4px_32px_0_rgba(55,65,81,0.4)]", border: "border-gray-700", bgHover: "hover:bg-gray-900/40" },
+  { name: "Express.js", icon: <SiExpress className="w-8 h-8 text-white" />, subtitle: "Framework", iconBg: "bg-gradient-to-br from-gray-700 to-black", neonColor: "#94a3b8", bgHover: "hover:bg-slate-800/70" },
 
-  { name: "React", icon: <FaReact className="w-8 h-8 text-white" />, subtitle: "Library", iconBg: "bg-gradient-to-br from-sky-400 to-blue-500", glow: "shadow-[0_4px_32px_0_rgba(56,189,248,0.4)]", border: "border-sky-400", bgHover: "hover:bg-sky-900/40" },
+  { name: "React", icon: <FaReact className="w-8 h-8 text-white" />, subtitle: "Library", iconBg: "bg-gradient-to-br from-sky-400 to-blue-500", neonColor: "#38bdf8", bgHover: "hover:bg-sky-900/40" },
 
-  { name: "Node.js", icon: <FaNodeJs className="w-8 h-8 text-white" />, subtitle: "Runtime", iconBg: "bg-gradient-to-br from-green-400 to-emerald-500", glow: "shadow-[0_4px_32px_0_rgba(34,197,94,0.4)]", border: "border-green-400", bgHover: "hover:bg-green-900/40" },
+  { name: "Node.js", icon: <FaNodeJs className="w-8 h-8 text-white" />, subtitle: "Runtime", iconBg: "bg-gradient-to-br from-green-400 to-emerald-500", neonColor: "#4ade80", bgHover: "hover:bg-green-900/40" },
 
-  { name: "Python", icon: <FaPython className="w-8 h-8 text-white" />, subtitle: "Programming Language", iconBg: "bg-gradient-to-br from-yellow-400 to-yellow-600", glow: "shadow-[0_4px_32px_0_rgba(250,204,21,0.4)]", border: "border-yellow-400", bgHover: "hover:bg-yellow-900/40" },
+  { name: "Python", icon: <FaPython className="w-8 h-8 text-white" />, subtitle: "Programming Language", iconBg: "bg-gradient-to-br from-yellow-400 to-yellow-600", neonColor: "#facc15", bgHover: "hover:bg-yellow-900/40" },
 
-  { name: "Figma", icon: <SiFigma className="w-8 h-8 text-white" />, subtitle: "Design Tool", iconBg: "bg-gradient-to-br from-pink-400 to-purple-500", glow: "shadow-[0_4px_32px_0_rgba(232,121,249,0.4)]", border: "border-pink-400", bgHover: "hover:bg-pink-900/40" },
+  { name: "Figma", icon: <SiFigma className="w-8 h-8 text-white" />, subtitle: "Design Tool", iconBg: "bg-gradient-to-br from-pink-400 to-purple-500", neonColor: "#e879f9", bgHover: "hover:bg-pink-900/40" },
 
 ];
 
@@ -149,7 +149,7 @@ export default function SkillsSection() {
       variants={containerVariants}
       initial="hidden"
       animate={isInView ? "visible" : "hidden"}
-      className="w-full py-20 px-4 bg-white text-foreground dark:bg-black dark:text-white flex flex-col items-center"
+      className="flex w-full flex-col items-center bg-transparent px-4 py-20 text-foreground dark:text-white"
     >
       <motion.div variants={itemVariants}>
         <h2 className="text-4xl md:text-5xl font-extrabold mb-2 text-center text-gray-900 dark:text-white">Skills & Technologies</h2>
@@ -166,11 +166,11 @@ export default function SkillsSection() {
             <motion.div
               key={i + skill.name}
               whileHover={{ 
-                scale: 1.12, 
-                y: -12,
-                boxShadow: "0 20px 40px rgba(0, 0, 0, 0.15)",
+                scale: 1.05,
+                y: -4,
+                boxShadow: `0 0 32px ${skill.neonColor}cc, 0 0 12px ${skill.neonColor}88, inset 0 1px 0 rgba(255,255,255,0.24)`,
                 transition: { 
-                  duration: 0.5, 
+                  duration: 0.28,
                   ease: [0.25, 0.46, 0.45, 0.94] 
                 }
               }}
@@ -178,8 +178,11 @@ export default function SkillsSection() {
                 scale: 0.98,
                 transition: { duration: 0.1 }
               }}
-              className={`flex items-center gap-4 bg-card rounded-2xl px-8 py-6 min-w-[300px] ${i % 2 === 0 ? 'wave-up' : 'wave-down'} ${skill.glow} hover:z-10 border border-border ${skill.bgHover} hover:${skill.border}`}
-              style={{ cursor: 'pointer' }}
+              className={`flex min-w-[300px] items-center gap-4 rounded-2xl bg-white/[0.06] px-8 py-6 backdrop-blur-xl transition-colors duration-300 ${i % 2 === 0 ? 'wave-up' : 'wave-down'} hover:z-10 ${skill.bgHover}`}
+              style={{
+                cursor: "pointer",
+                boxShadow: `0 0 34px ${skill.neonColor}55, 0 0 12px ${skill.neonColor}33, 0 10px 24px rgba(0,0,0,0.18)`,
+              }}
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
             >
@@ -241,7 +244,7 @@ export default function SkillsSection() {
                 <TabsTrigger
                   key={cat.value}
                   value={cat.value}
-                  className="rounded-full px-5 py-1.5 text-sm font-medium transition-all duration-200 focus-visible:ring-2 focus-visible:ring-blue-500/60 focus-visible:ring-offset-2 data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500 data-[state=active]:to-sky-400 data-[state=active]:shadow-lg data-[state=active]:text-white data-[state=inactive]:bg-card data-[state=inactive]:text-muted-foreground"
+                  className="rounded-full border border-transparent px-5 py-1.5 text-sm font-medium transition-all duration-300 backdrop-blur-xl focus-visible:ring-2 focus-visible:ring-blue-300/60 focus-visible:ring-offset-2 data-[state=active]:border-blue-200/30 data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500 data-[state=active]:to-sky-400 data-[state=active]:text-white data-[state=active]:shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_20px_rgba(59,130,246,0.3)] data-[state=inactive]:border-white/10 data-[state=inactive]:bg-white/[0.06] data-[state=inactive]:text-slate-300 data-[state=inactive]:hover:border-white/25 data-[state=inactive]:hover:bg-white/[0.14] data-[state=inactive]:hover:text-white data-[state=inactive]:hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_0_18px_rgba(255,255,255,0.08)]"
                 >
                   {cat.label}
                 </TabsTrigger>
@@ -252,6 +255,7 @@ export default function SkillsSection() {
             <TabsContent key={cat.value} value={cat.value} className="w-full">
               <motion.div
                 key={tabAnimKey + cat.value}
+                id={`skills-grid-${cat.value}`}
                 variants={containerVariants}
                 initial="hidden"
                 animate="visible"
@@ -264,20 +268,8 @@ export default function SkillsSection() {
                   <motion.div
                     key={skill.name}
                     variants={cardVariants}
-                    whileHover={{ 
-                      scale: 1.04, 
-                      y: -6,
-                      transition: { 
-                        duration: 0.4, 
-                        ease: [0.25, 0.46, 0.45, 0.94] 
-                      }
-                    }}
-                    whileTap={{ 
-                      scale: 0.98,
-                      transition: { duration: 0.1 }
-                    }}
                   >
-                    <Card className="bg-card rounded-xl px-5 py-4 shadow-lg hover:shadow-xl transition-shadow border border-border">
+                    <Card className="rounded-2xl border border-white/15 bg-white/[0.06] px-5 py-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_10px_28px_rgba(0,0,0,0.18)] backdrop-blur-xl">
                       <div className="flex items-center gap-4">
                         <div
                           className="flex items-center justify-center rounded-xl shadow-sm"
@@ -298,14 +290,19 @@ export default function SkillsSection() {
                 <div className="flex justify-center mt-4">
                   {!showAllSkills ? (
                     <button
-                      className="px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-500 to-sky-400 text-white font-semibold shadow-md text-xs focus:outline-none focus:ring-2 focus:ring-blue-400"
+                      aria-expanded={showAllSkills}
+                      aria-controls={`skills-grid-${cat.value}`}
+                      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-blue-200/35 bg-blue-500/20 px-6 py-2.5 text-sm font-semibold text-blue-50 shadow-[inset_0_1px_0_rgba(255,255,255,0.26),0_8px_22px_rgba(37,99,235,0.2)] backdrop-blur-xl transition-all hover:border-blue-100/50 hover:bg-blue-500/30 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.34),0_10px_26px_rgba(37,99,235,0.26)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-200/70 active:scale-[0.98]"
                       onClick={() => setShowAllSkills(true)}
                     >
                       See more
+                      <ChevronDown className="h-4 w-4" aria-hidden="true" />
                     </button>
                   ) : (
                     <button
-                      className="px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-500 to-sky-400 text-white font-semibold shadow-md text-xs focus:outline-none focus:ring-2 focus:ring-blue-400"
+                      aria-expanded={showAllSkills}
+                      aria-controls={`skills-grid-${cat.value}`}
+                      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-blue-200/35 bg-blue-500/20 px-6 py-2.5 text-sm font-semibold text-blue-50 shadow-[inset_0_1px_0_rgba(255,255,255,0.26),0_8px_22px_rgba(37,99,235,0.2)] backdrop-blur-xl transition-all hover:border-blue-100/50 hover:bg-blue-500/30 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.34),0_10px_26px_rgba(37,99,235,0.26)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-200/70 active:scale-[0.98]"
                       onClick={() => {
                         setShowAllSkills(false);
                         const section = document.getElementById('skills-section');
@@ -317,6 +314,7 @@ export default function SkillsSection() {
                       }}
                     >
                       See less
+                      <ChevronDown className="h-4 w-4 rotate-180" aria-hidden="true" />
                     </button>
                   )}
                 </div>
