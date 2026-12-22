@@ -63,17 +63,19 @@
 }
 
 @layer components {
+  .portfolio-background {
+    background:
+      radial-gradient(ellipse at 86% 54%, rgba(14, 165, 233, 0.07), transparent 42%),
+      linear-gradient(135deg, #020617 0%, #030712 55%, #071226 100%);
+    background-attachment: fixed;
+  }
+
   .section-blue {
-    @apply bg-gradient-to-br from-blue-50 to-indigo-50;
+    background: transparent;
   }
-  
+
   .section-purple {
-    @apply bg-gradient-to-br from-purple-50 to-pink-50;
-  }
-  
-  .dark .section-blue,
-  .dark .section-purple {
-    background: none;
+    background: transparent;
   }
 }
 
@@ -663,9 +665,7 @@ html {
 }
 
 #education {
-  background: #000000 !important;
-  background-color: #000000 !important;
-  background-image: none !important;
+  background-color: transparent !important;
 }
 
 html, body, #__next, #root {
