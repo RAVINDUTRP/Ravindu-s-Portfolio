@@ -86,7 +86,7 @@ export default function ContactSection() {
       variants={containerVariants}
       initial="hidden"
       animate={isInView ? "visible" : "hidden"}
-      className="py-20 bg-white dark:bg-black"
+      className="bg-transparent py-20"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div variants={itemVariants} className="text-center mb-16">
@@ -98,7 +98,7 @@ export default function ContactSection() {
 
         <div className="grid lg:grid-cols-2 gap-12">
           {/* Contact Form */}
-          <motion.div variants={cardVariants} className="bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-lg">
+          <motion.div variants={cardVariants} className="rounded-2xl border border-blue-300/15 bg-gradient-to-br from-[#101d34] via-[#111827] to-[#17152d] p-6 shadow-[0_18px_40px_rgba(0,0,0,0.28)] transition-shadow duration-300 hover:shadow-[0_22px_46px_rgba(0,0,0,0.34)] sm:p-8">
             <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Send Message</h3>
             <form 
               onSubmit={handleSubmit}
@@ -171,8 +171,8 @@ export default function ContactSection() {
             <div className="space-y-6">
               <motion.div 
                 variants={itemVariants}
-                whileHover={{ scale: 1.05, x: 10 }}
-                className="flex items-center gap-4 p-4 bg-white dark:bg-gray-900 rounded-xl shadow-md hover:shadow-lg transition-all duration-300"
+                whileHover={{ scale: 1.015, y: -3 }}
+                className="flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.05] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_10px_26px_rgba(0,0,0,0.16)] backdrop-blur-xl transition-all duration-300 hover:border-white/20 hover:bg-white/[0.09] hover:shadow-[0_14px_32px_rgba(0,0,0,0.22)]"
               >
                 <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center">
                   <Mail className="w-6 h-6 text-blue-600 dark:text-blue-400" />
@@ -185,8 +185,8 @@ export default function ContactSection() {
 
               <motion.div 
                 variants={itemVariants}
-                whileHover={{ scale: 1.05, x: 10 }}
-                className="flex items-center gap-4 p-4 bg-white dark:bg-gray-900 rounded-xl shadow-md hover:shadow-lg transition-all duration-300"
+                whileHover={{ scale: 1.015, y: -3 }}
+                className="flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.05] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_10px_26px_rgba(0,0,0,0.16)] backdrop-blur-xl transition-all duration-300 hover:border-white/20 hover:bg-white/[0.09] hover:shadow-[0_14px_32px_rgba(0,0,0,0.22)]"
               >
                 <div className="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center">
                   <Phone className="w-6 h-6 text-green-600 dark:text-green-400" />
@@ -199,8 +199,8 @@ export default function ContactSection() {
 
               <motion.div 
                 variants={itemVariants}
-                whileHover={{ scale: 1.05, x: 10 }}
-                className="flex items-center gap-4 p-4 bg-white dark:bg-gray-900 rounded-xl shadow-md hover:shadow-lg transition-all duration-300"
+                whileHover={{ scale: 1.015, y: -3 }}
+                className="flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.05] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_10px_26px_rgba(0,0,0,0.16)] backdrop-blur-xl transition-all duration-300 hover:border-white/20 hover:bg-white/[0.09] hover:shadow-[0_14px_32px_rgba(0,0,0,0.22)]"
               >
                 <div className="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-full flex items-center justify-center">
                   <MapPin className="w-6 h-6 text-purple-600 dark:text-purple-400" />
