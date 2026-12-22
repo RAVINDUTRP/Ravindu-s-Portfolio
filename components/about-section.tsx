@@ -63,7 +63,7 @@ export default function AboutSection() {
       variants={containerVariants}
       initial="hidden"
       animate={isInView ? "visible" : "hidden"}
-      className="relative isolate py-20 bg-black before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-24 before:bg-gradient-to-b before:from-[#171717] before:via-[#0b0b0b] before:to-transparent"
+      className="relative isolate bg-transparent py-20"
     >
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div variants={itemVariants} className="text-center mb-16">
@@ -78,7 +78,7 @@ export default function AboutSection() {
           <motion.div variants={imageVariants} className="flex gap-4 items-center">
             {/* Main Image */}
             <div className="flex-1">
-              <div className="relative h-[500px] rounded-2xl overflow-hidden shadow-2xl transition-all duration-500">
+              <div className="relative h-[500px] overflow-hidden rounded-2xl border border-white/20 bg-white/[0.06] shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_20px_48px_rgba(0,0,0,0.3)] backdrop-blur-xl transition-all duration-500">
                 <Image
                   key={selectedImage}
                   src={images[selectedImage] || "/placeholder.svg"}
@@ -99,8 +99,8 @@ export default function AboutSection() {
                   onClick={() => setSelectedImage(index)}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className={`relative h-20 w-20 rounded-lg overflow-hidden transition-all duration-300 hover:scale-105 ${
-                    selectedImage === index ? "ring-4 ring-blue-500 shadow-lg" : "opacity-70 hover:opacity-100"
+                  className={`relative h-20 w-20 overflow-hidden rounded-xl border border-white/20 bg-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_8px_20px_rgba(0,0,0,0.2)] backdrop-blur-xl transition-all duration-300 hover:scale-105 ${
+                    selectedImage === index ? "ring-2 ring-blue-300/70 shadow-[0_0_18px_rgba(59,130,246,0.28)]" : "opacity-75 hover:opacity-100"
                   }`}
                 >
                   <Image src={image || "/placeholder.svg"} alt={imageLabels[index] || "About section image"} fill quality={100} className="object-cover" />
