@@ -222,7 +222,7 @@ export default function AchivementSection() {
       variants={containerVariants}
       initial="hidden"
       animate={isInView ? "visible" : "hidden"}
-      className="relative py-20 overflow-hidden dark:bg-black"
+      className="relative overflow-hidden bg-transparent py-20"
     >
       <Animated3DBackground />
       
@@ -268,7 +268,7 @@ export default function AchivementSection() {
           <div
             role="tablist"
             aria-label="Credential category"
-            className="inline-flex items-center gap-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white/85 dark:bg-slate-900/80 backdrop-blur-xl p-1.5 shadow-xl shadow-slate-900/5 dark:shadow-black/30"
+            className="inline-flex items-center gap-1.5 rounded-2xl border border-white/15 bg-white/[0.06] p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_12px_30px_rgba(0,0,0,0.22)] backdrop-blur-2xl"
           >
             <button
               onClick={() => {
@@ -278,10 +278,10 @@ export default function AchivementSection() {
               }}
               role="tab"
               aria-selected={activeCategory === "Certificates"}
-              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 min-w-[10rem] justify-center ${
+              className={`inline-flex min-w-[10rem] items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold backdrop-blur-xl transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200/60 ${
                 activeCategory === "Certificates"
-                  ? "bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400 text-slate-900 shadow-md shadow-amber-500/30"
-                  : "text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-slate-800/80"
+                  ? "border-amber-200/65 bg-amber-300/40 text-amber-50 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_8px_20px_rgba(245,158,11,0.28)] hover:border-amber-100/80 hover:bg-amber-300/50"
+                  : "border-white/10 bg-white/[0.04] text-slate-300 hover:border-amber-200/35 hover:bg-amber-300/10 hover:text-amber-100"
               }`}
               aria-label="Show certificates"
             >
@@ -289,8 +289,8 @@ export default function AchivementSection() {
               <span>Certificates</span>
               <span className={`text-xs px-2 py-0.5 rounded-full border ${
                 activeCategory === "Certificates"
-                  ? "bg-white/80 border-black/10 text-slate-800"
-                  : "bg-white/70 dark:bg-slate-900/60 border-black/10 dark:border-white/10"
+                  ? "border-amber-100/35 bg-amber-200/20 text-amber-50"
+                  : "border-white/10 bg-white/[0.06] text-slate-300"
               }`}>
                 {certificates.length}
               </span>
@@ -304,10 +304,10 @@ export default function AchivementSection() {
               }}
               role="tab"
               aria-selected={activeCategory === "Badges"}
-              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 min-w-[10rem] justify-center ${
+              className={`inline-flex min-w-[10rem] items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold backdrop-blur-xl transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200/60 ${
                 activeCategory === "Badges"
-                  ? "bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400 text-slate-900 shadow-md shadow-amber-500/30"
-                  : "text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-slate-800/80"
+                  ? "border-amber-200/65 bg-amber-300/40 text-amber-50 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_8px_20px_rgba(245,158,11,0.28)] hover:border-amber-100/80 hover:bg-amber-300/50"
+                  : "border-white/10 bg-white/[0.04] text-slate-300 hover:border-amber-200/35 hover:bg-amber-300/10 hover:text-amber-100"
               }`}
               aria-label="Show badges"
             >
@@ -315,8 +315,8 @@ export default function AchivementSection() {
               <span>Badges</span>
               <span className={`text-xs px-2 py-0.5 rounded-full border ${
                 activeCategory === "Badges"
-                  ? "bg-white/80 border-black/10 text-slate-800"
-                  : "bg-white/70 dark:bg-slate-900/60 border-black/10 dark:border-white/10"
+                  ? "border-amber-100/35 bg-amber-200/20 text-amber-50"
+                  : "border-white/10 bg-white/[0.06] text-slate-300"
               }`}>
                 {badges.length}
               </span>
@@ -348,9 +348,9 @@ export default function AchivementSection() {
                   {isBadge ? (
                     <button
                       onClick={() => setSelectedAchievement(item)}
-                      className="group w-[18rem] sm:w-[21rem] bg-transparent text-left"
+                      className="group w-[18rem] text-left sm:w-[21rem]"
                     >
-                      <div className="relative w-full h-[16rem] rounded-2xl overflow-hidden">
+                      <div className="relative h-[16rem] w-full overflow-hidden">
                         {item.image ? (
                           <Image
                             src={item.image}
@@ -374,7 +374,7 @@ export default function AchivementSection() {
                   ) : (
                     <div 
                       onClick={() => setSelectedAchievement(item)}
-                      className="bg-gradient-to-br from-white via-slate-50 to-amber-50/40 dark:from-[#0c0c0c] dark:via-[#111111] dark:to-[#151515] relative group/card border-slate-200/80 dark:border-white/10 w-[20rem] sm:w-[24rem] h-[17rem] p-6 rounded-xl border hover:shadow-2xl hover:shadow-amber-500/10 transition-shadow duration-300 cursor-pointer flex flex-col"
+                      className="group/card relative flex h-[17rem] w-[20rem] cursor-pointer flex-col rounded-2xl border border-white/15 bg-white/[0.07] p-6 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_16px_38px_rgba(0,0,0,0.22)] backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 hover:border-amber-300/35 hover:bg-white/[0.09] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_20px_44px_rgba(245,158,11,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/60 sm:w-[24rem]"
                     >
                       <div className="flex items-start justify-between mb-4">
                         <div className="relative">
@@ -411,18 +411,11 @@ export default function AchivementSection() {
                         >
                           {item.type}
                         </div>
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-400 transition-colors group-hover/card:text-amber-300">
+                          View credential
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </span>
                       </div>
-                      
-                      <div className="absolute inset-0 bg-white/60 dark:bg-black/70 backdrop-blur-[2px] opacity-0 group-hover/card:opacity-100 transition-opacity duration-300 flex items-center justify-center rounded-xl z-10">
-                        <div className="flex flex-col items-center gap-2">
-                          <div className="p-3 rounded-full bg-transparent border border-amber-500 text-amber-600 dark:text-amber-500 shadow-lg shadow-amber-500/20">
-                            <ExternalLink className="w-6 h-6" />
-                          </div>
-                          <span className="text-slate-900 dark:text-white font-bold text-sm tracking-wide uppercase">View Credential</span>
-                        </div>
-                      </div>
-                      
-                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-amber-100/30 via-transparent to-transparent dark:from-white/5 rounded-b-xl" />
                     </div>
                   )}
               </div>
@@ -432,8 +425,8 @@ export default function AchivementSection() {
 
           {activeCategory === "Certificates" && filteredAchievements.length > 1 && (
             <>
-              <div className="pointer-events-none absolute left-0 top-0 bottom-10 w-10 bg-gradient-to-r from-slate-200/90 to-transparent dark:from-black/80" />
-              <div className="pointer-events-none absolute right-0 top-0 bottom-10 w-10 bg-gradient-to-l from-slate-200/90 to-transparent dark:from-black/80" />
+              <div className="pointer-events-none absolute bottom-10 left-0 top-0 w-10 bg-gradient-to-r from-[#071226]/35 to-transparent backdrop-blur-[2px]" />
+              <div className="pointer-events-none absolute bottom-10 right-0 top-0 w-10 bg-gradient-to-l from-[#071226]/35 to-transparent backdrop-blur-[2px]" />
             </>
           )}
         
@@ -448,10 +441,10 @@ export default function AchivementSection() {
                 }
               }}
               disabled={currentIndex === 0}
-              className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
+              className={`flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_8px_20px_rgba(0,0,0,0.2)] backdrop-blur-xl transition-all duration-300 ${
                 currentIndex === 0
-                  ? "text-slate-400 dark:text-slate-600 cursor-not-allowed"
-                  : "text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 hover:scale-110"
+                  ? "cursor-not-allowed opacity-35"
+                  : "hover:border-white/30 hover:bg-white/[0.14] hover:text-white hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.26),0_0_18px_rgba(255,255,255,0.1)]"
               }`}
               aria-label="Previous"
             >
@@ -459,7 +452,7 @@ export default function AchivementSection() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
             </button>
-            <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800">
+            <div className="flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-4 py-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-xl">
               <span className="text-lg font-bold text-slate-700 dark:text-slate-300">{currentIndex + 1}</span>
               <span className="text-slate-400 dark:text-slate-500">/</span>
               <span className="text-lg font-semibold text-slate-500 dark:text-slate-400">{filteredAchievements.length}</span>
@@ -473,10 +466,10 @@ export default function AchivementSection() {
                 }
               }}
               disabled={currentIndex === filteredAchievements.length - 1}
-              className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
+              className={`flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_8px_20px_rgba(0,0,0,0.2)] backdrop-blur-xl transition-all duration-300 ${
                 currentIndex === filteredAchievements.length - 1
-                  ? "text-slate-400 dark:text-slate-600 cursor-not-allowed"
-                  : "text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 hover:scale-110"
+                  ? "cursor-not-allowed opacity-35"
+                  : "hover:border-white/30 hover:bg-white/[0.14] hover:text-white hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.26),0_0_18px_rgba(255,255,255,0.1)]"
               }`}
               aria-label="Next"
             >
