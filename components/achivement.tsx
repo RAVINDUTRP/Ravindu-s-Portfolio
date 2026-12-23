@@ -372,9 +372,18 @@ export default function AchivementSection() {
                       </h3>
                     </button>
                   ) : (
-                    <div 
+                    <div
+                      role="button"
+                      tabIndex={0}
                       onClick={() => setSelectedAchievement(item)}
-                      className="group/card relative flex h-[17rem] w-[20rem] cursor-pointer flex-col rounded-2xl border border-white/15 bg-white/[0.07] p-6 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_16px_38px_rgba(0,0,0,0.22)] backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 hover:border-amber-300/35 hover:bg-white/[0.09] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_20px_44px_rgba(245,158,11,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/60 sm:w-[24rem]"
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter" || event.key === " ") {
+                          event.preventDefault()
+                          setSelectedAchievement(item)
+                        }
+                      }}
+                      aria-label={`View credential details for ${item.title}`}
+                      className="group/card relative flex h-[17rem] w-[20rem] cursor-pointer flex-col rounded-2xl border border-white/15 bg-white/[0.07] p-6 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_16px_38px_rgba(0,0,0,0.22)] backdrop-blur-2xl transition-colors duration-300 hover:border-blue-300/45 hover:bg-blue-400/[0.1] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_16px_38px_rgba(37,99,235,0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60 sm:w-[24rem]"
                     >
                       <div className="flex items-start justify-between mb-4">
                         <div className="relative">
@@ -411,7 +420,7 @@ export default function AchivementSection() {
                         >
                           {item.type}
                         </div>
-                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-400 transition-colors group-hover/card:text-amber-300">
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-400 transition-colors group-hover/card:text-blue-200">
                           View credential
                           <ExternalLink className="h-3.5 w-3.5" />
                         </span>
@@ -425,8 +434,8 @@ export default function AchivementSection() {
 
           {activeCategory === "Certificates" && filteredAchievements.length > 1 && (
             <>
-              <div className="pointer-events-none absolute bottom-10 left-0 top-0 w-10 bg-gradient-to-r from-[#071226]/35 to-transparent backdrop-blur-[2px]" />
-              <div className="pointer-events-none absolute bottom-10 right-0 top-0 w-10 bg-gradient-to-l from-[#071226]/35 to-transparent backdrop-blur-[2px]" />
+              <div className="pointer-events-none absolute bottom-10 left-0 top-0 w-10 bg-gradient-to-r from-[#071226]/35 to-transparent" />
+              <div className="pointer-events-none absolute bottom-10 right-0 top-0 w-10 bg-gradient-to-l from-[#071226]/35 to-transparent" />
             </>
           )}
         
