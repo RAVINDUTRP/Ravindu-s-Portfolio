@@ -433,11 +433,17 @@ export default function ProjectsSection() {
                   style={{ minHeight: 340, zIndex: 20 - distance, transformStyle: "preserve-3d" }}
                 >
                   {/* Image Section */}
-                  <div className="relative h-40 sm:h-52 w-full overflow-hidden">
+                  <div
+                    className={`relative w-full overflow-hidden ${
+                      project.id === "web-7"
+                        ? "aspect-video bg-slate-950/60"
+                        : "h-40 sm:h-52"
+                    }`}
+                  >
                     <img
                       src={project.image || "/placeholder.svg"}
                       alt={project.title}
-                      className={`w-full h-full ${
+                      className={`h-full w-full ${
                         project.id === "web-7"
                           ? "object-contain"
                           : "object-cover transition-transform duration-700 ease-out group-hover:scale-110"
