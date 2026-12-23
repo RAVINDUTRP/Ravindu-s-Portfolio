@@ -216,9 +216,9 @@ export default function ContactSection() {
               <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Follow Me</h4>
               <div className="flex gap-4 flex-wrap">
                 {[
-                  { name: "GitHub", href: "https://github.com/RAVINDUTRP", color: "bg-gray-500 hover:bg-gray-700" },
-                  { name: "LinkedIn", href: "https://www.linkedin.com/in/ravindu-piyumal-7b0a592a8/", color: "bg-blue-600 hover:bg-blue-700" },
-                  { name: "Buy me a coffee", href: "https://buymeacoffee.com/ravindupiyumal", color: "bg-amber-400 hover:bg-amber-300 text-slate-900" },
+                  { name: "GitHub", href: "https://github.com/RAVINDUTRP", color: "border-white/20 bg-white/[0.08] text-white hover:border-white/35 hover:bg-white/[0.16] hover:shadow-[0_0_24px_rgba(255,255,255,0.12)]" },
+                  { name: "LinkedIn", href: "https://www.linkedin.com/in/ravindu-piyumal-7b0a592a8/", color: "border-blue-300/30 bg-blue-500/[0.2] text-white hover:border-blue-200/55 hover:bg-blue-500/[0.34] hover:shadow-[0_0_26px_rgba(59,130,246,0.24)]" },
+                  { name: "Buy me a coffee", href: "https://buymeacoffee.com/ravindupiyumal", color: "border-amber-200/35 bg-amber-400/[0.18] text-amber-50 hover:border-amber-100/60 hover:bg-amber-300/[0.3] hover:shadow-[0_0_24px_rgba(251,191,36,0.2)]" },
                 ].map((social, index) => (
                   <motion.a
                     key={social.name}
@@ -227,7 +227,7 @@ export default function ContactSection() {
                     rel="noopener noreferrer"
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.95 }}
-                    className={`${social.color} ${social.name === "Buy me a coffee" ? "" : "text-white"} px-4 py-2 rounded-lg transition-all duration-300 font-medium flex items-center gap-2`}
+                    className={`flex items-center gap-2 rounded-xl border px-5 py-3 font-medium shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_26px_rgba(0,0,0,0.18)] backdrop-blur-2xl transition-all duration-300 ${social.color}`}
                   >
                     {social.name === "Buy me a coffee" ? (
                       <>
