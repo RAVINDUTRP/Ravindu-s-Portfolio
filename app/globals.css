@@ -546,6 +546,31 @@ html {
   animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
+.loading-exit-easing {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes loading-infinity-trace {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.loading-infinity-trace {
+  filter: drop-shadow(0 0 5px rgba(203, 213, 225, 0.35));
+  animation: loading-infinity-trace 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-infinity-trace {
+    animation: none;
+    stroke-dashoffset: 30;
+  }
+}
+
 .animate-glow {
   animation: glow 3s ease-in-out infinite;
 }

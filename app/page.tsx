@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import { motion } from "framer-motion"
 import Navbar from "@/components/navbar"
 import HeroSection from "@/components/hero-section"
 import AboutSection from "@/components/about-section"
@@ -16,7 +17,8 @@ export default function Portfolio() {
   const [isLoadingVisible, setIsLoadingVisible] = useState(true)
 
   useEffect(() => {
-    setIsLoadingVisible(false)
+    const timer = window.setTimeout(() => setIsLoadingVisible(false), 320)
+    return () => window.clearTimeout(timer)
   }, [])
 
   return (
@@ -26,9 +28,21 @@ export default function Portfolio() {
         <SocialSidebar />
 
         <main className="scroll-snap-container">
-          <section id="home" className="section-blue scroll-snap-item">
+          <motion.section
+            id="home"
+            className="section-blue scroll-snap-item"
+            initial={{ opacity: 0, y: 18, scale: 0.99 }}
+            animate={isLoadingVisible
+              ? { opacity: 0, y: 18, scale: 0.99 }
+              : { opacity: 1, y: 0, scale: 1 }}
+            transition={{
+              duration: 0.85,
+              delay: isLoadingVisible ? 0 : 0.08,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
             <HeroSection />
-          </section>
+          </motion.section>
 
           <section id="about" className="section-blue scroll-snap-item">
             <AboutSection />
@@ -59,11 +73,13 @@ export default function Portfolio() {
       </div>
       <div
         aria-hidden={!isLoadingVisible}
-        className={`fixed inset-0 z-[200] flex items-center justify-center bg-black text-gray-400 transition-opacity duration-200 motion-reduce:transition-none ${
-          isLoadingVisible ? "opacity-100" : "pointer-events-none opacity-0"
+        className={`fixed inset-0 z-[200] flex items-center justify-center transform-gpu transition-[opacity,transform] duration-700 loading-exit-easing motion-reduce:transition-none ${
+          isLoadingVisible
+            ? "opacity-100 scale-100"
+            : "pointer-events-none opacity-0 scale-[1.025]"
         }`}
       >
-        <LoadingIndicator />
+        <LoadingIndicator isExiting={!isLoadingVisible} />
       </div>
     </>
   )
