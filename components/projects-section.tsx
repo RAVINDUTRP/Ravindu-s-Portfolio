@@ -125,6 +125,17 @@ export default function ProjectsSection() {
       subCategory: "Full-Stack Development",
       featured: true,
     },
+    {
+      id: "web-7",
+      title: "Invoice Generator",
+      description: "A responsive invoice generator for a graphic design and printing studio, with customer details management, dynamic invoice items, automatic totals, a live A5 preview, and PDF export.",
+      image: "/assets/pro-images/invoice-generator-banner.png",
+      technologies: ["React", "TypeScript", "Tailwind CSS", "Vite"],
+      githubLink: "https://github.com/RAVINDUTRP/invoice-generator",
+      liveLink: "https://sandaru-web-studio.netlify.app/",
+      category: "Web Development",
+      subCategory: "Frontend Development",
+    },
     // Mobile Application
     {
       id: "mobile-1",
@@ -415,7 +426,11 @@ export default function ProjectsSection() {
                     <img
                       src={project.image || "/placeholder.svg"}
                       alt={project.title}
-                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                      className={`w-full h-full ${
+                        project.id === "web-7"
+                          ? "object-contain"
+                          : "object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                      }`}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent z-10" />
                   </div>
