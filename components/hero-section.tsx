@@ -29,7 +29,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-transparent text-white">
+    <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-transparent text-white lg:overflow-x-clip lg:overflow-y-visible">
       <div className="pointer-events-none absolute inset-0 z-0 lg:hidden">
         <img
           src="/HeaderImageCutout.png"
@@ -121,8 +121,8 @@ export default function Hero() {
                 transform: "perspective(1200px) rotateY(-4deg) translateZ(48px) scaleX(1.08)",
                 transformOrigin: "right center",
                 filter: "drop-shadow(0 26px 26px rgba(2,6,23,0.62)) drop-shadow(0 0 32px rgba(96,165,250,0.05))",
-                WebkitMaskImage: "linear-gradient(to bottom, #000 0%, #000 86%, rgba(0,0,0,0.65) 93%, transparent 99%)",
-                maskImage: "linear-gradient(to bottom, #000 0%, #000 86%, rgba(0,0,0,0.65) 93%, transparent 99%)",
+                WebkitMaskImage: "linear-gradient(to bottom, #000 0%, #000 74%, transparent 87%)",
+                maskImage: "linear-gradient(to bottom, #000 0%, #000 74%, transparent 87%)",
               }}
             />
           </motion.div>
