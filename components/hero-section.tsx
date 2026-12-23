@@ -121,8 +121,8 @@ export default function Hero() {
                 transform: "perspective(1200px) rotateY(-4deg) translateZ(48px) scaleX(1.08)",
                 transformOrigin: "right center",
                 filter: "drop-shadow(0 26px 26px rgba(2,6,23,0.62)) drop-shadow(0 0 32px rgba(96,165,250,0.05))",
-                WebkitMaskImage: "linear-gradient(to bottom, #000 0%, #000 68%, rgba(0,0,0,0.7) 71%, transparent 73%)",
-                maskImage: "linear-gradient(to bottom, #000 0%, #000 68%, rgba(0,0,0,0.7) 71%, transparent 73%)",
+                WebkitMaskImage: "linear-gradient(to bottom, #000 0%, #000 86%, rgba(0,0,0,0.65) 93%, transparent 99%)",
+                maskImage: "linear-gradient(to bottom, #000 0%, #000 86%, rgba(0,0,0,0.65) 93%, transparent 99%)",
               }}
             />
           </motion.div>
