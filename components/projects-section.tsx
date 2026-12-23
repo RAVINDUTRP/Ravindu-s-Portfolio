@@ -136,6 +136,17 @@ export default function ProjectsSection() {
       category: "Web Development",
       subCategory: "Frontend Development",
     },
+    {
+      id: "web-8",
+      title: "Smart POS System",
+      description: "A modern, responsive point-of-sale system for retail stores, featuring product catalog and inventory management, barcode scanning, checkout with automatic totals and discounts, multiple payment methods, and sales history.",
+      image: "/assets/pro-images/smart-pos-banner.png",
+      technologies: ["React", "TypeScript", "Tailwind CSS", "Vite"],
+      githubLink: "https://github.com/RAVINDUTRP/smart-pos-system",
+      liveLink: "#",
+      category: "Web Development",
+      subCategory: "Full-Stack Development",
+    },
     // Mobile Application
     {
       id: "mobile-1",
