@@ -268,6 +268,9 @@ export default function SkillsSection() {
                   <motion.div
                     key={skill.name}
                     variants={cardVariants}
+                    whileHover={{ scale: 1.04, y: -4 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="transition-transform duration-200"
                   >
                     <Card className="rounded-2xl border border-white/15 bg-white/[0.06] px-5 py-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_10px_28px_rgba(0,0,0,0.18)] backdrop-blur-xl">
                       <div className="flex items-center gap-4">
